@@ -1,0 +1,42 @@
+appId: com.sonara.studio
+productName: SONARA
+copyright: Copyright © 2026 SONARA
+
+directories:
+  output: dist-electron
+
+files:
+  - electron/**/*
+  - app/**/*
+  - "!scripts/**/*"
+
+afterPack: scripts/after-pack.cjs
+
+mac:
+  icon: ../../build-assets/icon.icns
+  category: public.app-category.music
+  darkModeSupport: true
+  identity: null
+  hardenedRuntime: false
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: dir
+      arch:
+        - arm64
+
+dmg:
+  artifactName: SONARA-macOS-arm64.dmg
+  title: SONARA Studio
+
+win:
+  icon: ../../build-assets/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: portable
+      arch:
+        - x64
+
+portable:
+  artifactName: SONARA-Windows-x64.exe

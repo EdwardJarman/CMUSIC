@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Outer obsidian canvas -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15161d"/>
+      <stop offset="100%" stop-color="#0f1015"/>
+    </linearGradient>
+
+    <!-- Subtle elevated dark tile -->
+    <linearGradient id="tileGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222431"/>
+      <stop offset="50%" stop-color="#171820"/>
+      <stop offset="100%" stop-color="#121318"/>
+    </linearGradient>
+
+    <!-- Tile rim highlight -->
+    <linearGradient id="tileRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4b5ff" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#a18aff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Ambient violet glow behind the 7-bar SONARA mark -->
+    <radialGradient id="violetGlow" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#a18aff" stop-opacity="0.36"/>
+      <stop offset="45%" stop-color="#7c5cff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#121318" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Crisp SONARA violet bar gradient in userSpaceOnUse so 0-width vertical paths render properly -->
+    <linearGradient id="barGrad" gradientUnits="userSpaceOnUse" x1="0" y1="2" x2="0" y2="35">
+      <stop offset="0%" stop-color="#cbbdff"/>
+      <stop offset="52%" stop-color="#a18aff"/>
+      <stop offset="100%" stop-color="#8163ff"/>
+    </linearGradient>
+
+    <!-- Soft luminous aura for the bars -->
+    <filter id="barGlow" filterUnits="userSpaceOnUse" x="-10" y="-10" width="60" height="56">
+      <feDropShadow dx="0" dy="0.4" stdDeviation="1.4" flood-color="#a18aff" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Opaque obsidian base (iOS/Android/macOS/Windows safe) -->
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+
+  <!-- Subtle rounded dark tile -->
+  <rect x="64" y="64" width="896" height="896" rx="196" fill="url(#tileGrad)" stroke="url(#tileRim)" stroke-width="4"/>
+
+  <!-- Violet ambient glow -->
+  <circle cx="512" cy="512" r="400" fill="url(#violetGlow)"/>
+
+  <!--
+    Exact original 7-bar SONARA logo from src/App.tsx & index.html:
+    viewBox 0 0 40 36, visual center (19.375, 18.5), scale 15.6 -> centered at (512, 512)
+    tx = 512 - 19.375 * 15.6 = 209.75
+    ty = 512 - 18.5 * 15.6 = 223.4
+  -->
+  <g transform="translate(209.75 223.4) scale(15.6)" filter="url(#barGlow)">
+    <g stroke="url(#barGrad)" stroke-width="4.2" stroke-linecap="round" fill="none" transform="skewX(-12) translate(5 0)">
+      <path d="M2 13.5v9"/>
+      <path d="M7.4 8.5v19"/>
+      <path d="M12.8 2.5v25"/>
+      <path d="M18.2 8v20"/>
+      <path d="M23.6 7.5v27"/>
+      <path d="M29 8.5v19"/>
+      <path d="M34.4 13.5v9"/>
+    </g>
+  </g>
+</svg>

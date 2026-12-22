@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+packaging/desktop/dist/
+packaging/desktop/dist-electron/
+packaging/desktop/app/
+packaging/mobile/www/
+packaging/mobile/android/.gradle/
+packaging/mobile/android/build/
+packaging/mobile/android/app/build/
+packaging/mobile/android/local.properties
+packaging/mobile/ios/build/
+packaging/mobile/ios/App/build/
+
+# Large desktop release binaries (distributed via GitHub Releases)
+releases/mac/
+releases/windows/
+
+# Archives & logs
+sonara.zip
+*.log
+
+# OS & environment
+.DS_Store
+.env*

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SONARA</string>
+    <string name="title_activity_main">SONARA</string>
+    <string name="package_name">studio.sonara.app</string>
+    <string name="custom_url_scheme">studio.sonara.app</string>
+</resources>

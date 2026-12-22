@@ -1,0 +1,19 @@
+{
+  "name": "sonara-desktop",
+  "version": "1.0.0",
+  "description": "SONARA Studio — Desktop DAW",
+  "author": "SONARA",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "prepare:app": "node scripts/copy-web.cjs",
+    "start": "npm run prepare:app && electron .",
+    "build:mac": "npm run prepare:app && electron-builder --mac dir --arm64 && node scripts/build-dmg.cjs",
+    "build:win": "npm run prepare:app && electron-builder --win dir --x64 && node scripts/build-win-portable.cjs",
+    "build:all": "npm run build:mac && npm run build:win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

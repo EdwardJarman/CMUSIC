@@ -1,0 +1,15 @@
+{
+  "appId": "studio.sonara.app",
+  "appName": "SONARA",
+  "webDir": "www",
+  "backgroundColor": "#121318",
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#121318",
+    "allowsLinkPreview": false
+  },
+  "android": {
+    "backgroundColor": "#121318",
+    "allowMixedContent": false
+  }
+}

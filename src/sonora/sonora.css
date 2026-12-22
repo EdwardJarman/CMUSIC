@@ -1,0 +1,414 @@
+/* SONARA v2 Scoped Shell & View Isolation Styles
+ * Preserves src/index.css 100% untouched while giving the embedded Synth & Beats
+ * workspace razor-sharp contrast and immune geometry under .sonora-root.
+ */
+
+/* ── Top-Bar Native Segmented View Switcher (Studio | Synth & Beats) ──── */
+.view-switch-div {
+  margin: 0 4px;
+}
+
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #121419;
+  border: 1px solid #30323b;
+  flex-shrink: 0;
+}
+
+.view-switch button {
+  height: 22px;
+  min-height: 22px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 560;
+  color: #9ea4b5;
+  background: transparent;
+  border: none;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.view-switch button:hover {
+  color: #f3f2ff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.view-switch button.on {
+  color: var(--accent, #a18aff);
+  background: color-mix(in srgb, var(--accent, #a18aff) 18%, #22242d);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #a18aff) 40%, transparent);
+  font-weight: 640;
+}
+
+@media (max-width: 760px) {
+  .view-switch-div {
+    display: none;
+  }
+  .view-switch {
+    height: 25px;
+  }
+  .view-switch button {
+    height: 19px;
+    min-height: 19px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 535px) {
+  .view-switch button {
+    padding: 0 5px;
+    font-size: 10px;
+  }
+}
+
+/* ── Embedded Synth & Beats Root Layout ───────────────────────────────── */
+.sonora-root {
+  flex: 1 1 0%;
+  height: calc(100dvh - 47px);
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #12141a;
+  color: #dce0ea;
+  font-size: 12px;
+  position: relative;
+  user-select: none;
+}
+
+@media (max-height: 780px) {
+  .sonora-root {
+    height: calc(100dvh - 42px);
+  }
+}
+
+.sonora-root .sonora-subbar {
+  height: 41px;
+  min-height: 41px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 14px;
+  background: #1d1f26;
+  border-bottom: 1px solid #0c0d12;
+}
+
+.sonora-root .sonora-subbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 7px;
+  background: #12141a;
+  border: 1px solid #2b2e3a;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sonora-root .sonora-subbar-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sonora-root .sonora-sidebar {
+  width: 272px;
+  flex: 0 0 272px;
+  background: #191b22;
+  border-right: 1px solid #0b0c10;
+  box-shadow: inset -1px 0 #2b2d36;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sonora-root .sonora-sidebar.is-collapsed {
+  width: 40px;
+  flex: 0 0 40px;
+}
+
+.sonora-root .sonora-stage {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: #12141a;
+  position: relative;
+}
+
+/* ── Defeat unlayered src/index.css bare button / svg / select rules ──── */
+.sonora-root button {
+  min-height: unset;
+  padding: 0;
+  gap: 5px;
+  color: #dce0ea;
+  border-radius: 5px;
+}
+
+.sonora-root button svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.sonora-root .sonora-btn {
+  min-height: 26px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 560;
+  color: #dce0ea;
+  background: #20222b;
+  border: 1px solid #30323b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.sonora-root .sonora-btn:hover {
+  background: #282b37;
+  border-color: #444859;
+  color: #f3f2ff;
+}
+
+.sonora-root .sonora-btn.is-active {
+  background: color-mix(in srgb, var(--accent, #a18aff) 20%, #22242d);
+  border-color: color-mix(in srgb, var(--accent, #a18aff) 55%, transparent);
+  color: var(--accent, #a18aff);
+}
+
+.sonora-root .sonora-btn.sonora-btn-primary {
+  background: var(--accent, #a18aff);
+  border: 1px solid var(--accent, #a18aff);
+  color: #12101e;
+  font-weight: 680;
+}
+
+.sonora-root .sonora-btn.sonora-btn-primary:hover {
+  background: color-mix(in srgb, var(--accent, #a18aff) 86%, #ffffff);
+  border-color: color-mix(in srgb, var(--accent, #a18aff) 86%, #ffffff);
+  color: #12101e;
+}
+
+.sonora-root .sonora-btn-ghost {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 540;
+  color: #afb4c3;
+  background: transparent;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sonora-root .sonora-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f2ff;
+}
+
+.sonora-root .sonora-btn-icon {
+  min-height: 22px;
+  padding: 3px;
+  border-radius: 5px;
+  color: #9fa5b8;
+  background: transparent;
+  border: 1px solid transparent;
+  gap: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sonora-root .sonora-btn-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f2ff;
+}
+
+.sonora-root .sonora-tab {
+  min-height: 24px;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 560;
+  color: #9fa5b8;
+  background: transparent;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.sonora-root .sonora-tab:hover {
+  color: #f3f2ff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sonora-root .sonora-tab.is-active {
+  color: #12101e;
+  background: var(--accent, #a18aff);
+  border-color: var(--accent, #a18aff);
+  font-weight: 680;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent, #a18aff) 30%, transparent);
+}
+
+.sonora-root .sonora-select {
+  background: #121419;
+  border: 1px solid #30323b;
+  border-radius: 5px;
+  color: #dce0ea;
+  font-size: 11px;
+  padding: 2px 7px;
+  outline: none;
+}
+
+.sonora-root .sonora-select:focus {
+  border-color: var(--accent, #a18aff);
+}
+
+/* ── Studio Piano Keybed (4-Octave C2–C6) ─────────────────────────────── */
+.sonora-root .sonora-key-white {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(180deg, #e7eaf2 0%, #f8f9fc 86%, #d4dae6 100%);
+  color: #4a5060;
+  border: 1px solid #b6bdd0;
+  border-top: none;
+  box-shadow: inset 0 -2px 0 rgba(18, 20, 28, 0.14);
+}
+
+.sonora-root .sonora-key-white:hover {
+  background: linear-gradient(180deg, #eef1f8 0%, #ffffff 86%, #dfe4f0 100%);
+  color: #2b3040;
+}
+
+.sonora-root .sonora-key-white.is-active {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent, #a18aff) 78%, #ffffff) 0%,
+    var(--accent, #a18aff) 100%
+  );
+  color: #12101e;
+  box-shadow:
+    inset 0 2px 5px rgba(18, 16, 30, 0.25),
+    0 0 14px color-mix(in srgb, var(--accent, #a18aff) 45%, transparent);
+}
+
+.sonora-root .sonora-key-black {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #2d313e 0%, #14161e 82%, #0a0b10 100%);
+  color: #9fa5b8;
+  border: 1px solid #090a0e;
+  border-top: none;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.55),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.sonora-root .sonora-key-black:hover {
+  background: linear-gradient(180deg, #3a3f4f 0%, #1b1e29 82%, #0f1118 100%);
+  color: #f3f2ff;
+}
+
+.sonora-root .sonora-key-black.is-active {
+  background: linear-gradient(
+    180deg,
+    var(--accent, #a18aff) 0%,
+    color-mix(in srgb, var(--accent, #a18aff) 65%, #12101e) 100%
+  );
+  color: #12101e;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent, #a18aff) 55%, transparent);
+}
+
+/* ── Beat Maker Pads & Step Sequencer Cells ───────────────────────────── */
+.sonora-root .sonora-pad {
+  min-height: 68px;
+  border-radius: 8px;
+  padding: 8px 9px;
+  gap: 4px;
+}
+
+.sonora-root .sonora-pad:hover {
+  filter: brightness(1.08);
+}
+
+.sonora-root .sonora-step {
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  border-radius: 4px;
+}
+
+.sonora-root .sonora-step:hover {
+  filter: brightness(1.14);
+}
+
+/* ── Crisp Horizontal & Vertical Sliders (Override src/index.css 82px) ── */
+.sonora-root input[type="range"].sonora-range {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #2c303d;
+  appearance: none;
+  cursor: pointer;
+  accent-color: var(--accent, #a18aff);
+}
+
+.sonora-root input[type="range"].sonora-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #eef0f7;
+  border: 2px solid var(--accent, #a18aff);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.sonora-root input[type="range"].sonora-range:hover::-webkit-slider-thumb {
+  background: var(--accent, #a18aff);
+}
+
+.sonora-root input[type="range"].sonora-vrange {
+  width: 24px;
+  height: 136px;
+  appearance: slider-vertical;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: transparent;
+  cursor: pointer;
+  accent-color: var(--accent, #a18aff);
+}
+
+.sonora-root input[type="range"].sonora-vrange::-webkit-slider-thumb {
+  width: 16px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent, #a18aff);
+  border: 1px solid #f3f2ff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}

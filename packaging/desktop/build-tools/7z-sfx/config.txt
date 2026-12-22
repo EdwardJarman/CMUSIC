@@ -1,0 +1,4 @@
+;!@Install@!UTF-8!
+Title="SONARA Studio"
+RunProgram="SONARA.exe"
+;!@InstallEnd@!
