@@ -1738,3 +1738,107 @@ footer .divider {
     scrollbar-width: thin;
   }
 }
+
+/* ── Mixer (Studio) landscape-phone fixes — M1/M2/M3 ─────────────────── */
+@media (orientation: landscape) and (max-height: 540px) {
+  .landscape-mixer {
+    gap: 0;
+    padding: 2px;
+    align-items: stretch;
+  }
+  .landscape-mixer .strip {
+    position: relative;
+    min-width: 48px;
+    max-width: none;
+    gap: 1px;
+    padding-bottom: 2px;
+  }
+  .landscape-mixer .strip strong {
+    font-size: 9px;
+    line-height: 12px;
+    padding: 2px 20px 1px 2px;
+    border-top-width: 2px;
+    text-align: left;
+  }
+  .landscape-mixer .strip .knob {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    border-width: 1px;
+  }
+  .landscape-mixer .strip .knob:before {
+    top: 1px;
+    left: 50%;
+    width: 1.5px;
+    height: 6px;
+  }
+  .landscape-mixer .level {
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    gap: 2px;
+  }
+  .landscape-mixer .level .meter {
+    flex: 1 1 auto;
+    min-height: 5px;
+    width: 10px;
+    margin: 0;
+  }
+  .landscape-mixer .level .fader {
+    flex: 0 0 40px;
+    width: 100%;
+    gap: 0;
+  }
+  .landscape-mixer .level .fader span {
+    display: none;
+  }
+  .landscape-mixer .rail {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+  }
+  .landscape-mixer .rail:before {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 12px;
+    transform: translateY(-50%);
+    border-inline: none;
+    border-block: 4px solid #1e2027;
+  }
+  .landscape-mixer .rail i {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  .landscape-mixer .rail i:after {
+    top: 50%;
+  }
+  .landscape-mixer .ms {
+    gap: 2px;
+  }
+  .landscape-mixer .ms button {
+    min-height: 16px;
+    height: 16px;
+    width: 18px;
+  }
+  .landscape-mixer .master {
+    position: static;
+    flex: 0 0 78px;
+    margin-left: 0;
+  }
+  .landscape-mixer .master .level {
+    margin-top: 0;
+    gap: 2px;
+  }
+  .landscape-mixer .master .meter {
+    width: 14px;
+  }
+}
