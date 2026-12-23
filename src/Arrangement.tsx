@@ -111,7 +111,7 @@ export default function Arrangement({
     return Math.round(x / s) * s;
   };
   return (
-    <section className="arrangement">
+    <section className="arrangement landscape-touch-arrange">
       <div className="bar arrangebar">
         {!browser && (
           <button onClick={toggle} title="Show browser">
@@ -359,6 +359,7 @@ export default function Arrangement({
                       <div>
                         <Mini t={a} c={c} bpm={p.bpm} />
                       </div>
+                      <i className="face" aria-hidden />
                     </div>
                   ))}
                 </div>

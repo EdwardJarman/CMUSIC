@@ -305,7 +305,7 @@ export default function Browser({
       : [];
 
   return (
-    <aside>
+    <aside className="landscape-touch-browser">
       <div className="bar">
         <b>Browser</b>
         <em />
