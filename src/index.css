@@ -1699,3 +1699,42 @@ footer .divider {
     display: none;
   }
 }
+
+/* ── Wave 2 · piano-roll landscape seam (E1) ── */
+@media (orientation: landscape) and (max-height: 540px) {
+  .editors:has(.piano) {
+    flex-basis: max(var(--mix), clamp(182px, 48dvh, 212px));
+    --pr-step: clamp(11px, calc((100vw - 70px) / 48), 17px);
+  }
+  .editors:has(.piano) .resizer {
+    display: block;
+    top: -8px;
+    height: 16px;
+    cursor: ns-resize;
+    background: linear-gradient(
+      to bottom,
+      transparent 0 45%,
+      #a18aff44 45% 55%,
+      transparent 55%
+    );
+  }
+  .editors:has(.piano) .piano > .row {
+    height: 26px;
+    min-height: 26px;
+    padding: 0 10px;
+  }
+  .editors:has(.piano) .noteRow {
+    height: 13px;
+  }
+  .editors:has(.piano) .noteRow > button {
+    min-height: 12px;
+    font-size: 9px;
+  }
+  .editors:has(.piano) .noteRow i {
+    height: 10px;
+    font-size: 8px;
+  }
+  .editors:has(.piano) .notes {
+    scrollbar-width: thin;
+  }
+}

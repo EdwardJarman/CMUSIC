@@ -128,6 +128,10 @@ function Pan({ t, patch }: { t: Track; patch: Patch }) {
   );
 }
 export const tabs = ["Mixer", "Channel Rack", "Piano Roll", "Instruments"];
+const COMPACT_LANDSCAPE =
+  typeof window !== "undefined" &&
+  window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches;
+const ROW = COMPACT_LANDSCAPE ? 13 : 17;
 const noteName = (y: number) =>
   ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][y % 12] +
   (Math.floor(y / 12) - 1);
@@ -139,7 +143,7 @@ function Piano({ t, patch }: { t: Track; patch: Patch }) {
   useEffect(() => {
     if (ref.current)
       ref.current.scrollTop =
-        (96 - (t.notes[0]?.y || 60)) * 17 - ref.current.clientHeight / 2;
+        (96 - (t.notes[0]?.y || 60)) * ROW - ref.current.clientHeight / 2;
   }, [t.id]);
   function update(i: number, v: Partial<Note>) {
     patch(t, { notes: t.notes.map((a, j) => (i === j ? { ...a, ...v } : a)) });
@@ -168,7 +172,7 @@ function Piano({ t, patch }: { t: Track; patch: Patch }) {
         )}
       </div>
       <div className="notes" ref={ref}>
-        <div style={{ minWidth: cols * 17 + 55 }}>
+        <div style={{ minWidth: `calc(${cols} * var(--pr-step, ${ROW}px) + 55px)` }}>
           {Array.from({ length: 73 }, (_, i) => 96 - i).map((y) => (
             <div
               key={y}
@@ -234,7 +238,7 @@ function Piano({ t, patch }: { t: Track; patch: Patch }) {
                                       0,
                                       cols - a.len,
                                     ),
-                                    y: clamp(y - Math.round(dy / 17), 24, 96),
+                                    y: clamp(y - Math.round(dy / ROW), 24, 96),
                                   },
                             ),
                           );
