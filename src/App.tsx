@@ -141,7 +141,11 @@ export default function App() {
     [id, select] = useState(initial.tracks[0].id),
     [cid, choose] = useState(""),
     [tab, editor] = useState("Mixer"),
-    [browser, show] = useState(innerWidth > 760),
+    [browser, show] = useState(
+      () =>
+        innerWidth > 760 &&
+        !window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches,
+    ),
     [full, expand] = useState(false),
     [menu, popup] = useState(""),
     [modal, dialog] = useState(""),
@@ -674,7 +678,7 @@ export default function App() {
           e.target.value = "";
         }}
       />
-      <header className="top row">
+      <header className="top row landscape-touch-top">
         <div className="logo">
           <svg viewBox="0 0 40 36" width="35" height="34">
             <g
@@ -769,8 +773,11 @@ export default function App() {
           <button title="Save project" onClick={save}>
             <Save />
           </button>
-          <button className="primary" onClick={() => dialog("Export Audio")}>
-            <ArrowUpFromLine /> Export
+          <button
+            className="primary landscape-touch-export"
+            onClick={() => dialog("Export Audio")}
+          >
+            <ArrowUpFromLine /> <span>Export</span>
           </button>
         </div>
       </header>
@@ -786,7 +793,7 @@ export default function App() {
         />
       ) : (
         <>
-      <div className="transport row">
+      <div className="transport row landscape-touch-transport">
         <div className="undo row">
           <button title="Undo" onClick={() => undo()}>
             <Undo2 />
@@ -904,14 +911,17 @@ export default function App() {
       </div>
       <div className="workspace">
         {browser && (
-          <Browser
-            files={Object.keys(p.files)}
-            add={add}
-            upload={upload}
-            hide={toggleBrowser}
-          />
+          <>
+            <div className="mobile-browser-backdrop" onClick={toggleBrowser} />
+            <Browser
+              files={Object.keys(p.files)}
+              add={add}
+              upload={upload}
+              hide={toggleBrowser}
+            />
+          </>
         )}
-        <div className={"work " + (full ? "full" : "")}>
+        <div className={"work landscape-touch-work " + (full ? "full" : "")}>
           {!full && (
             <Arrangement
               {...{
