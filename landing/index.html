@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SONARA Studio — Download for macOS, Windows, iOS &amp; Android</title>
+<meta name="description" content="SONARA Studio is a music production app for macOS, Windows, iOS, and Android. Download the latest build for your platform." />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.png" />
+<style>
+  :root {
+    --bg: #121318;
+    --bg-soft: #17181e;
+    --bg-raise: #1c1e27;
+    --border: #262936;
+    --text: #eceaf2;
+    --text-dim: #9a99a8;
+    --accent: #a18aff;
+    --accent-strong: #8163ff;
+    --accent-soft: rgba(161, 138, 255, 0.12);
+    --ok: #7bd88f;
+    --warn: #e6b45a;
+    --radius: 16px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 700px at 70% -10%, rgba(161, 138, 255, 0.10), transparent 60%),
+                radial-gradient(900px 600px at 10% 110%, rgba(129, 99, 255, 0.08), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.site {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 28px 0 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 44px; height: 44px; border-radius: 10px; display: block; }
+  .brand .name { font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+  .brand .name span { color: var(--accent); }
+  .brand .tagline { font-size: 12.5px; color: var(--text-dim); margin-top: 1px; }
+  .version-pill {
+    font-size: 13px; color: var(--accent); background: var(--accent-soft);
+    border: 1px solid rgba(161, 138, 255, 0.28); padding: 6px 12px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero { padding: 64px 0 30px; max-width: 760px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; font-weight: 750; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { margin-top: 18px; font-size: 17px; color: var(--text-dim); max-width: 620px; }
+  .hero .notice {
+    margin-top: 24px; display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(230, 180, 90, 0.08); border: 1px solid rgba(230, 180, 90, 0.30);
+    color: var(--warn); font-size: 14px; padding: 10px 16px; border-radius: 12px;
+  }
+  .notice strong { font-weight: 650; }
+  .downloads { padding: 18px 0 8px; }
+  .downloads h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  .downloads .sub { color: var(--text-dim); font-size: 14.5px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, var(--bg-raise), var(--bg-soft));
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(161, 138, 255, 0.45); box-shadow: var(--shadow); }
+  .card .os { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+  .card .os .glyph { font-size: 22px; line-height: 1; }
+  .card .note { font-size: 13.5px; color: var(--text-dim); flex: 1; }
+  .card .note .tag { display: inline-block; font-size: 11.5px; font-weight: 650; letter-spacing: 0.02em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+  .tag.mac { background: rgba(161, 138, 255, 0.14); color: var(--accent); }
+  .tag.win { background: rgba(123, 216, 143, 0.12); color: var(--ok); }
+  .tag.android { background: rgba(123, 216, 143, 0.12); color: var(--ok); }
+  .tag.ios { background: rgba(230, 180, 90, 0.12); color: var(--warn); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+    color: #fff; font-weight: 650; font-size: 14.5px; text-decoration: none;
+    padding: 12px 16px; border-radius: 12px; transition: filter 0.15s ease;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.secondary { background: var(--bg-raise); border: 1px solid var(--border); color: var(--text); }
+  .btn.secondary:hover { border-color: rgba(161, 138, 255, 0.45); filter: none; }
+  .card .meta { font-size: 12px; color: var(--text-dim); }
+  .platform-notes { padding: 40px 0 10px; }
+  .platform-notes h2 { font-size: 20px; font-weight: 700; margin-bottom: 18px; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .note-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; font-size: 14px; color: var(--text-dim); }
+  .note-box strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 14.5px; }
+  .note-box ul { margin: 8px 0 0 18px; display: grid; gap: 4px; }
+  .about { padding: 44px 0 10px; }
+  .about h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
+  .about .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .about .col { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-size: 14px; color: var(--text-dim); }
+  .about .col strong { color: var(--text); display: block; margin-bottom: 6px; }
+  .about ul { margin: 4px 0 0 18px; display: grid; gap: 5px; }
+  footer.site { margin-top: 56px; border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--text-dim); font-size: 13.5px; }
+  footer.site .row { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+  footer.site a { color: var(--accent); text-decoration: none; }
+  footer.site a:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .hero { padding-top: 44px; }
+    .version-pill { display: none; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">
+      <img src="icon.svg" alt="SONARA Studio icon" />
+      <div>
+        <div class="name">SONARA<span> Studio</span></div>
+        <div class="tagline">Music production for your own machine</div>
+      </div>
+    </div>
+    <div class="version-pill">v1.1.0</div>
+  </header>
+
+  <section class="hero">
+    <h1>Make music with <em>SONARA Studio</em> — on your desktop or phone.</h1>
+    <p>
+      SONARA Studio is a full music production app: drum kits and synths, a piano roll,
+      mixer, microphone recording, and project export to WAV. It runs entirely on your
+      device — the same engine that powers the studio, packaged natively for each platform.
+    </p>
+    <div class="notice">
+      <strong>Note:</strong> SONARA Studio is a downloadable app. There is no in-browser
+      version — the web app is not available.
+    </div>
+  </section>
+
+  <section class="downloads">
+    <h2>Downloads</h2>
+    <p class="sub">Pick your platform. Build v1.1.0 — includes landscape UI improvements and native packaging.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="os"><span class="glyph">&#63743;</span> macOS</div>
+        <div class="note">
+          <span class="tag mac">Apple Silicon</span><br />
+          Native arm64 build for Macs with M1 (or newer) chips. DMG installer; drag to Applications.
+        </div>
+        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-macOS-arm64.dmg">Download for macOS &darr;</a>
+        <div class="meta">SONARA-macOS-arm64.dmg · ~126 MB</div>
+      </div>
+
+      <div class="card">
+        <div class="os"><span class="glyph">&#9866;</span> Windows</div>
+        <div class="note">
+          <span class="tag win">x64</span><br />
+          Installer for 64-bit Windows 10/11. No web runtime needed — it's a standalone app.
+        </div>
+        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Windows-x64.exe">Download for Windows &darr;</a>
+        <div class="meta">SONARA-Windows-x64.exe · ~128 MB</div>
+      </div>
+
+      <div class="card">
+        <div class="os"><span class="glyph">&#129302;</span> Android</div>
+        <div class="note">
+          <span class="tag android">APK</span><br />
+          Sideload the APK on your Android phone or tablet (8.0+).
+        </div>
+        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Android.apk">Download for Android &darr;</a>
+        <div class="meta">SONARA-Android.apk · ~4 MB</div>
+      </div>
+
+      <div class="card">
+        <div class="os"><span class="glyph">&#63743;</span> iOS</div>
+        <div class="note">
+          <span class="tag ios">Unsigned IPA</span><br />
+          Sideload with AltStore or Sideloadly. Not signed by Apple — see notes below.
+        </div>
+        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-iOS-unsigned.ipa">Download for iOS &darr;</a>
+        <div class="meta">SONARA-iOS-unsigned.ipa · ~1.1 MB</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="platform-notes">
+    <h2>Platform notes</h2>
+    <div class="notes">
+      <div class="note-box">
+        <strong>macOS</strong>
+        <ul>
+          <li>Requires Apple Silicon (M1 or newer); arm64 build.</li>
+          <li>Ad-hoc signed. If Gatekeeper warns, right-click &rarr; Open, or run <code>xattr -cr /Applications/SONARA.app</code>.</li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>Windows</strong>
+        <ul>
+          <li>64-bit Windows 10/11.</li>
+          <li>If SmartScreen prompts, choose More info &rarr; Run anyway.</li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>Android</strong>
+        <ul>
+          <li>Sideload: transfer the APK, allow "Install unknown apps" for your file manager, then install.</li>
+          <li>Debug-signed build — not a Play Store release. Play distribution needs a signing key and a Play Console account.</li>
+        </ul>
+      </div>
+      <div class="note-box">
+        <strong>iOS</strong>
+        <ul>
+          <li>The IPA is unsigned, so it can't be installed from the App Store.</li>
+          <li>Sideload with AltStore or Sideloadly using your Apple ID (an Apple ID is free).</li>
+          <li>For a direct install, an Apple Developer account (US$99/yr) plus a signing certificate and provisioning profile are needed.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>What's inside v1.1.0</h2>
+    <div class="cols">
+      <div class="col">
+        <strong>Landscape improvements</strong>
+        <ul>
+          <li>Optimized mobile layouts for landscape orientation.</li>
+          <li>Touch-target sizing for mixer, keyboard, and piano-roll controls.</li>
+          <li>Better use of screen space on tablets and phones.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <strong>Studio features</strong>
+        <ul>
+          <li>Drum kits and synth instruments with linked patterns.</li>
+          <li>Piano roll editor with velocity control.</li>
+          <li>Mixer with pan, volume, delay, and reverb sends.</li>
+          <li>Microphone recording and WAV export.</li>
+          <li>Autosave and portable project files (.sonara).</li>
+        </ul>
+      </div>
+      <div class="col">
+        <strong>Native packaging</strong>
+        <ul>
+          <li>Desktop: Electron apps for macOS (DMG) and Windows (installer).</li>
+          <li>Mobile: Capacitor wrappers for Android (APK) and iOS (IPA).</li>
+          <li>Everything runs locally — no account, no cloud, no server.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="row">
+      <span>&copy; 2026 SONARA</span>
+      <a href="https://github.com/EdwardJarman/CMUSIC">Source on GitHub</a>
+      <a href="https://github.com/EdwardJarman/CMUSIC/releases">All releases</a>
+      <span>SONARA Studio is a downloadable application. It is not playable in the browser.</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
