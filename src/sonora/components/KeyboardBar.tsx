@@ -7,6 +7,7 @@ export interface KeyboardBarProps {
   activeNotes?: Set<number>;
   defaultOctave?: number;
   onSustainChange?: (on: boolean) => void;
+  defaultCollapsed?: boolean;
 }
 
 type ChordMode = "single" | "major" | "minor" | "maj7" | "min7";
@@ -89,9 +90,10 @@ export const KeyboardBar: React.FC<KeyboardBarProps> = ({
   activeNotes,
   defaultOctave = 4,
   onSustainChange,
+  defaultCollapsed = false,
 }) => {
   const clampedDefaultOctave = Math.min(6, Math.max(1, Math.round(defaultOctave)));
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [octave, setOctave] = useState(clampedDefaultOctave);
   const [chordMode, setChordMode] = useState<ChordMode>("single");
   const [hold, setHold] = useState(false);
@@ -563,9 +565,9 @@ export const KeyboardBar: React.FC<KeyboardBarProps> = ({
       {/* 4-Octave Piano Keybed */}
       {!collapsed && (
         <div
-          className="relative w-full px-2 pt-1 pb-2"
+          className="relative w-full px-2 pt-1 pb-2 sonora-keybed"
           style={{
-            height: 112,
+            height: "var(--keybed-height, 112px)",
             backgroundColor: "#0d0f14",
           }}
         >

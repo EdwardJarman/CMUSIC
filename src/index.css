@@ -1699,3 +1699,483 @@ footer .divider {
     display: none;
   }
 }
+
+
+/* ── Mobile Landscape (iOS & Android phones) ──────────────────────────── */
+html,
+body {
+  overscroll-behavior: none;
+}
+button,
+select,
+input,
+label {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.knob,
+.fader,
+.resizer,
+.clip,
+.timeline,
+.arrangebar input {
+  touch-action: none;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --mix: clamp(104px, 34dvh, 152px);
+    --side: 0px;
+    --head: 100px;
+  }
+  .top {
+    height: 36px;
+    padding-inline: max(10px, env(safe-area-inset-left))
+      max(10px, env(safe-area-inset-right));
+  }
+  .top .logo {
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    margin-right: 8px;
+  }
+  .logo svg {
+    width: 22px;
+    height: 21px;
+  }
+  nav button {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  .project span {
+    display: none;
+  }
+  .right button:first-child,
+  .right button:nth-child(2) {
+    display: flex;
+  }
+  .right .primary {
+    width: 30px;
+  }
+  .transport {
+    height: 40px;
+    min-height: 40px;
+    padding-inline: max(8px, env(safe-area-inset-left))
+      max(8px, env(safe-area-inset-right));
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .transport .undo {
+    gap: 2px;
+  }
+  .controls button {
+    width: 30px;
+    min-width: 29px;
+  }
+  .digital strong {
+    font-size: 14px;
+  }
+  .digital input {
+    width: 46px;
+  }
+  footer {
+    height: 22px;
+    min-height: 22px;
+    padding-inline: max(8px, env(safe-area-inset-left))
+      max(8px, env(safe-area-inset-right));
+    padding-bottom: env(safe-area-inset-bottom);
+    justify-content: center;
+  }
+  footer span,
+  footer em,
+  footer i,
+  footer .divider {
+    display: none;
+  }
+  .workspace:has(aside) .work {
+    margin-left: 0;
+  }
+  aside {
+    position: fixed;
+    inset: 36px auto 22px 0;
+    width: min(288px, 86vw);
+    z-index: 18;
+    box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+  }
+  .mobile-browser-backdrop {
+    position: fixed;
+    inset: 36px 0 22px;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 17;
+  }
+  .arrangebar,
+  .bar:not(.tabs) {
+    min-height: 30px;
+    height: 30px;
+  }
+  .arrangebar b {
+    font-size: 10px;
+  }
+  .snap {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+  .header {
+    min-height: 28px;
+  }
+  .header strong {
+    font-size: 10px;
+  }
+  .lane:not(.ruler) {
+    height: clamp(22px, calc((100dvh - 164px - var(--mix)) / 8), 48px);
+  }
+  .strip {
+    min-width: 50px;
+    gap: 4px;
+  }
+  .tabs {
+    min-height: 30px;
+    height: 30px;
+  }
+  .tabs button {
+    font-size: 10px;
+    padding: 0 7px;
+  }
+  .resizer {
+    display: none;
+  }
+  .console {
+    gap: 5px;
+    padding: 6px;
+  }
+  .scale {
+    display: none;
+  }
+  .steps button[data-step] {
+    height: 32px;
+  }
+  .keys {
+    min-width: 440px;
+  }
+  .piano > .row input {
+    width: 42px;
+  }
+  .overlay {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dialog {
+    max-height: calc(100dvh - 16px);
+    padding: 14px 16px;
+  }
+  .toast {
+    bottom: 10px;
+  }
+}
+
+
+/* ── Wave 2 · piano-roll landscape seam (E1) ── */
+@media (orientation: landscape) and (max-height: 540px) {
+  .editors:has(.piano) {
+    flex-basis: max(var(--mix), clamp(182px, 48dvh, 212px));
+    --pr-step: clamp(11px, calc((100vw - 70px) / 48), 17px);
+  }
+  .editors:has(.piano) .resizer {
+    display: block;
+    top: -8px;
+    height: 16px;
+    cursor: ns-resize;
+    background: linear-gradient(
+      to bottom,
+      transparent 0 45%,
+      #a18aff44 45% 55%,
+      transparent 55%
+    );
+  }
+  .editors:has(.piano) .piano > .row {
+    height: 26px;
+    min-height: 26px;
+    padding: 0 10px;
+  }
+  .editors:has(.piano) .noteRow {
+    height: 13px;
+  }
+  .editors:has(.piano) .noteRow > button {
+    min-height: 12px;
+    font-size: 9px;
+  }
+  .editors:has(.piano) .noteRow i {
+    height: 10px;
+    font-size: 8px;
+  }
+  .editors:has(.piano) .notes {
+    scrollbar-width: thin;
+  }
+}
+
+/* ── Mixer (Studio) landscape-phone fixes — M1/M2/M3 ─────────────────── */
+@media (orientation: landscape) and (max-height: 540px) {
+  .landscape-mixer {
+    gap: 0;
+    padding: 2px;
+    align-items: stretch;
+  }
+  .landscape-mixer .strip {
+    position: relative;
+    min-width: 48px;
+    max-width: none;
+    gap: 1px;
+    padding-bottom: 2px;
+  }
+  .landscape-mixer .strip strong {
+    font-size: 9px;
+    line-height: 12px;
+    padding: 2px 20px 1px 2px;
+    border-top-width: 2px;
+    text-align: left;
+  }
+  .landscape-mixer .strip .knob {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    border-width: 1px;
+  }
+  .landscape-mixer .strip .knob:before {
+    top: 1px;
+    left: 50%;
+    width: 1.5px;
+    height: 6px;
+  }
+  .landscape-mixer .level {
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    gap: 2px;
+  }
+  .landscape-mixer .level .meter {
+    flex: 1 1 auto;
+    min-height: 5px;
+    width: 10px;
+    margin: 0;
+  }
+  .landscape-mixer .level .fader {
+    flex: 0 0 40px;
+    width: 100%;
+    gap: 0;
+  }
+  .landscape-mixer .level .fader span {
+    display: none;
+  }
+  .landscape-mixer .rail {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: ew-resize;
+  }
+  .landscape-mixer .rail:before {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 12px;
+    transform: translateY(-50%);
+    border-inline: none;
+    border-block: 4px solid #1e2027;
+  }
+  .landscape-mixer .rail i {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  .landscape-mixer .rail i:after {
+    top: 50%;
+  }
+  .landscape-mixer .ms {
+    gap: 2px;
+  }
+  .landscape-mixer .ms button {
+    min-height: 16px;
+    height: 16px;
+    width: 18px;
+  }
+  .landscape-mixer .master {
+    position: static;
+    flex: 0 0 78px;
+    margin-left: 0;
+  }
+  .landscape-mixer .master .level {
+    margin-top: 0;
+    gap: 2px;
+  }
+  .landscape-mixer .master .meter {
+    width: 14px;
+  }
+}
+
+/* ── Wave 2 · global touch-target sizing (T1 T2 P1 B1 T3 D2) ─────── */
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Top bar: 38px bar (≤38px layout gate) with 44px button targets.
+     Buttons overflow the bar by 3px top/bottom; the bar stays above the
+     transport row (z-index) so the lower 3px resolve to the top bar. */
+  .landscape-touch-top {
+    height: 38px;
+    position: relative;
+    z-index: 13;
+  }
+  .landscape-touch-top > button,
+  .landscape-touch-top nav button,
+  .landscape-touch-top .view-switch button,
+  .landscape-touch-top .right button {
+    height: 44px;
+    min-height: 44px;
+    margin-block: -3px;
+  }
+  .landscape-touch-top .menu {
+    top: 44px;
+  }
+  /* T2: un-squeeze the top bar at 852/932/800 widths (was +6px overflow). */
+  .landscape-touch-top .divider,
+  .landscape-touch-top .right .divider {
+    display: none;
+  }
+  .landscape-touch-top .right {
+    gap: 2px;
+  }
+  /* D2: Export keeps its label at ≥44px width. */
+  .landscape-touch-top .right .primary {
+    width: auto;
+    min-width: 56px;
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .landscape-touch-top .right .primary span {
+    white-space: nowrap;
+  }
+
+  /* Transport: 44px bar, 44px button targets. */
+  .landscape-touch-transport {
+    height: 44px;
+    min-height: 44px;
+  }
+  .landscape-touch-transport button,
+  .landscape-touch-transport .digital {
+    height: 44px;
+    min-height: 44px;
+  }
+  .landscape-touch-transport .controls button {
+    width: 44px;
+    min-width: 44px;
+  }
+  .landscape-touch-transport .controls .play {
+    width: 44px;
+  }
+  .landscape-touch-transport button {
+    min-width: 44px;
+  }
+
+  /* Browser drawer: rows, folders, search, import, preview controls ≥44px. */
+  .landscape-touch-browser .bar button,
+  .landscape-touch-browser .tree button,
+  .landscape-touch-browser .tree .file,
+  .landscape-touch-browser .tree .folder {
+    min-height: 44px;
+  }
+  .landscape-touch-browser .search {
+    min-height: 44px;
+  }
+  .landscape-touch-browser .import {
+    min-height: 44px;
+  }
+  .landscape-touch-browser .bar {
+    height: 34px;
+    min-height: 34px;
+  }
+  .landscape-touch-browser .search {
+    margin: 6px 10px 4px;
+  }
+  .landscape-touch-browser .import {
+    margin: 6px 12px 8px;
+  }
+  .landscape-touch-browser .preview {
+    padding: 6px 10px 8px;
+  }
+  .landscape-touch-browser .tree {
+    min-height: 36px;
+  }
+  .landscape-touch-browser .preview canvas {
+    height: clamp(28px, 4.5vh, 52px);
+    margin: 3px 0;
+  }
+  .landscape-touch-browser .preview .row {
+    gap: 6px;
+  }
+  .landscape-touch-browser .preview small {
+    margin-bottom: 6px;
+  }
+  .landscape-touch-browser .preview .row button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  /* Channel-rack steps: 44px tall step targets (dock scrolls). */
+  .landscape-touch-work .rack .row {
+    height: 44px;
+    min-height: 44px;
+  }
+  .landscape-touch-work .rack .steps > button[data-step] {
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .landscape-touch-browser {
+    inset: 38px auto 22px 0;
+  }
+  .landscape-touch-top ~ .workspace .mobile-browser-backdrop {
+    top: 38px;
+  }
+  /* Arrangement lanes: keep dense 22px rows, expand clip hit/drag area to
+     ~47px; the visible "face" pill stays at its original size. */
+  .landscape-touch-arrange .gridArea {
+    overflow: visible;
+  }
+  .landscape-touch-arrange .clip {
+    top: -3px;
+    bottom: -27px;
+    background: transparent;
+    box-shadow: none;
+    z-index: 1;
+  }
+  .landscape-touch-arrange .clip .face {
+    position: absolute;
+    inset: 5px 0 22px;
+    border-radius: 4px;
+    background: linear-gradient(#ffffff0d, #10122216), var(--color);
+    box-shadow:
+      inset 0 1px #ffffff47,
+      inset 0 -1px #0002;
+  }
+  .landscape-touch-arrange .clip strong {
+    top: 6px;
+  }
+  .landscape-touch-arrange .clip > div {
+    inset: 6px 4px 27px;
+  }
+  .landscape-touch-arrange .clip:before,
+  .landscape-touch-arrange .clip:after {
+    top: 5px;
+    bottom: 22px;
+  }
+  .landscape-touch-arrange .clip.chosen {
+    outline: none;
+  }
+  .landscape-touch-arrange .clip.chosen .face {
+    outline: 1.5px solid white;
+    outline-offset: -1px;
+  }
+}

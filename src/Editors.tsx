@@ -87,12 +87,33 @@ export function Meter({ id = "master" }: { id?: string }) {
 function Fader({
   value,
   change,
+  horizontal,
 }: {
   value: number;
   change: (v: number) => void;
+  horizontal?: boolean;
 }) {
   const db = value ? 20 * Math.log10(value) : -Infinity,
     pct = 100 * Math.sqrt(value / 1.5);
+  if (horizontal) {
+    return (
+      <div className="fader landscape-mixer-fader" title={db.toFixed(1) + " dB"}>
+        <div
+          className="rail landscape-mixer-rail"
+          onDoubleClick={() => change(1)}
+          onPointerDown={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            const update = (x: number) =>
+              change(1.5 * clamp((x - r.left) / r.width, 0, 1) ** 2);
+            update(e.clientX);
+            drag(e, (dx) => update(e.clientX + dx));
+          }}
+        >
+          <i style={{ left: pct + "%" }} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="fader" title={db.toFixed(1) + " dB"}>
       <div
@@ -128,6 +149,10 @@ function Pan({ t, patch }: { t: Track; patch: Patch }) {
   );
 }
 export const tabs = ["Mixer", "Channel Rack", "Piano Roll", "Instruments"];
+const COMPACT_LANDSCAPE =
+  typeof window !== "undefined" &&
+  window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches;
+const ROW = COMPACT_LANDSCAPE ? 13 : 17;
 const noteName = (y: number) =>
   ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"][y % 12] +
   (Math.floor(y / 12) - 1);
@@ -139,7 +164,7 @@ function Piano({ t, patch }: { t: Track; patch: Patch }) {
   useEffect(() => {
     if (ref.current)
       ref.current.scrollTop =
-        (96 - (t.notes[0]?.y || 60)) * 17 - ref.current.clientHeight / 2;
+        (96 - (t.notes[0]?.y || 60)) * ROW - ref.current.clientHeight / 2;
   }, [t.id]);
   function update(i: number, v: Partial<Note>) {
     patch(t, { notes: t.notes.map((a, j) => (i === j ? { ...a, ...v } : a)) });
@@ -168,7 +193,7 @@ function Piano({ t, patch }: { t: Track; patch: Patch }) {
         )}
       </div>
       <div className="notes" ref={ref}>
-        <div style={{ minWidth: cols * 17 + 55 }}>
+        <div style={{ minWidth: `calc(${cols} * var(--pr-step, ${ROW}px) + 55px)` }}>
           {Array.from({ length: 73 }, (_, i) => 96 - i).map((y) => (
             <div
               key={y}
@@ -234,7 +259,7 @@ function Piano({ t, patch }: { t: Track; patch: Patch }) {
                                       0,
                                       cols - a.len,
                                     ),
-                                    y: clamp(y - Math.round(dy / 17), 24, 96),
+                                    y: clamp(y - Math.round(dy / ROW), 24, 96),
                                   },
                             ),
                           );
@@ -279,6 +304,11 @@ export default function Editors({
 }) {
   const [sound, set] = useState(drums[0]);
   const kit = p.tracks.filter((x) => drums.includes(x.sound));
+  const [landscape] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(orientation: landscape) and (max-height: 540px)").matches,
+  );
   return (
     <section className="editors">
       <div className="resizer" onPointerDown={resize} />
@@ -310,7 +340,7 @@ export default function Editors({
         </button>
       </div>
       {tab === "Mixer" ? (
-        <div className="console">
+        <div className={"console" + (landscape ? " landscape-mixer" : "")}>
           {p.tracks.map((a) => (
             <div
               className={"strip " + (t === a ? "selected" : "")}
@@ -324,6 +354,7 @@ export default function Editors({
                 <Fader
                   value={a.volume}
                   change={(volume) => patch(a, { volume })}
+                  horizontal={landscape}
                 />
                 <Meter id={a.id} />
               </div>
@@ -333,7 +364,7 @@ export default function Editors({
           <div className="strip master">
             <strong>Master</strong>
             <div className="level">
-              <Fader value={p.master} change={master} />
+              <Fader value={p.master} change={master} horizontal={landscape} />
               <div className="scale">
                 +3
                 <br />0<br />
