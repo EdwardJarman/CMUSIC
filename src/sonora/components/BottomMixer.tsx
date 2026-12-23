@@ -15,6 +15,7 @@ export interface BottomMixerProps {
     limiting: boolean;
     running: boolean;
   };
+  defaultCollapsed?: boolean;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -97,7 +98,7 @@ const VerticalFader: React.FC<{
   const fillColor = muted ? "#4c5162" : accentColor;
 
   return (
-    <div className="flex flex-col items-center gap-1 select-none">
+    <div className="flex flex-col items-center gap-1 select-none" style={{ touchAction: "none" }}>
       <div className="flex items-center gap-1">
         {/* Subtle dB scale tick marks */}
         <div
@@ -244,8 +245,9 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
   onSynthPan,
   onMasterVol,
   meters,
+  defaultCollapsed = false,
 }) => {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [synthMuted, setSynthMuted] = useState(false);
   const [synthSolo, setSynthSolo] = useState(false);
   const preMuteVolRef = useRef<number>(synthVol > 0.01 ? synthVol : 0.78);
@@ -277,7 +279,7 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
 
   return (
     <div
-      className="select-none shrink-0"
+      className="select-none shrink-0 sonora-mixer"
       style={{
         backgroundColor: "#12141a",
         borderTop: "1px solid #30323b",

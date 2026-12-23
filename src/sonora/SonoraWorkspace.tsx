@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Compass, Play, Square } from "lucide-react";
+import { Compass, FolderOpen, Play, Square } from "lucide-react";
 import "./sonora.css";
 import type { LayoutMode, SampleDef, SonoraView, SynthPatch } from "./types";
 import { HOUSE_DEMO_NOTES, SONORA_PRESETS } from "./presets";
@@ -89,6 +89,9 @@ export const SonoraWorkspace: React.FC<SonoraWorkspaceProps> = ({
   });
 
   const bpm = externalBpm ?? internalBpm;
+  const isLandscapePhone =
+    typeof window !== "undefined" &&
+    window.matchMedia("(orientation: landscape) and (max-height: 520px)").matches;
   const isBrowserCollapsed =
     browserOpen !== undefined ? !browserOpen : browserCollapsed;
 
@@ -382,6 +385,16 @@ export const SonoraWorkspace: React.FC<SonoraWorkspaceProps> = ({
 
           <button
             type="button"
+            onClick={handleToggleBrowser}
+            className="sonora-btn sonora-mobile-samples"
+            title="Open sample browser"
+          >
+            <FolderOpen style={{ width: 12, height: 12, color: "var(--accent, #a18aff)" }} />
+            <span>Samples</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleLoadHouseDemo}
             className={demoPlaying ? "sonora-btn is-active" : "sonora-btn"}
             style={
@@ -505,6 +518,7 @@ export const SonoraWorkspace: React.FC<SonoraWorkspaceProps> = ({
         onNoteOn={handleNoteOn}
         onNoteOff={handleNoteOff}
         activeNotes={demoActiveNotes}
+        defaultCollapsed={isLandscapePhone}
       />
 
       {/* Bottom Synth & Master Mixer Strip */}
@@ -521,6 +535,7 @@ export const SonoraWorkspace: React.FC<SonoraWorkspaceProps> = ({
           limiting: meters.limiting,
           running: meters.running,
         }}
+        defaultCollapsed={isLandscapePhone}
       />
 
       {/* Interactive Onboarding Tour */}

@@ -261,6 +261,7 @@ export const Knob: React.FC<KnobProps> = ({
         style={{
           width: size,
           height: size,
+          touchAction: "none",
           boxShadow: dragging
             ? `0 0 0 1px ${activeColor}, 0 0 12px color-mix(in srgb, ${activeColor} 35%, transparent)`
             : undefined,
