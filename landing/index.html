@@ -1,267 +1,846 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SONARA Studio — Download for macOS, Windows, iOS &amp; Android</title>
-<meta name="description" content="SONARA Studio is a music production app for macOS, Windows, iOS, and Android. Download the latest build for your platform." />
-<link rel="icon" type="image/svg+xml" href="icon.svg" />
-<link rel="apple-touch-icon" href="icon.png" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sonara Studio — music production for your own machine</title>
+<meta name="description" content="Sonara Studio is a free, open-source music production app that runs entirely on your own machine. Drum kits and synth instruments, piano roll, mixer, WAV export. For macOS, Windows, Android and iOS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23f0efe8' transform='skewX(-14)'%3E%3Crect x='3' y='5' width='1.8' height='14'/%3E%3Crect x='6' y='4' width='1.8' height='16'/%3E%3Crect x='9' y='6' width='1.8' height='12'/%3E%3Crect x='12' y='3' width='1.8' height='18'/%3E%3Crect x='15' y='5' width='1.8' height='14'/%3E%3Crect x='18' y='4' width='1.8' height='16'/%3E%3Crect x='21' y='6' width='1.8' height='12'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/l/font?kit=3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMnuECoAsyJBOm_OJWifiD30YfKfjZZoLvcXl-Molss4KHt0&skey=7f69194495102d00&v=v10" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/l/font?kit=or3NQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KPxYzNiCp1OUedn8zbXmTkiSlcuFog&skey=f2030a904b731103&v=v6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Geist+Mono:wght@400..500&display=swap">
 <style>
-  :root {
-    --bg: #121318;
-    --bg-soft: #17181e;
-    --bg-raise: #1c1e27;
-    --border: #262936;
-    --text: #eceaf2;
-    --text-dim: #9a99a8;
-    --accent: #a18aff;
-    --accent-strong: #8163ff;
-    --accent-soft: rgba(161, 138, 255, 0.12);
-    --ok: #7bd88f;
-    --warn: #e6b45a;
-    --radius: 16px;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+/* ------------------------------------------------------------------ */
+/* Direction C — "Poster" (brutalist typographic).                     */
+/* unSLOP by Damir Sokolovsky (CC BY 4.0) — practice distilled;        */
+/* interfaces.dev entrance pattern (opacity+blur+rise, stagger).       */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --bg-page:      #101012;
+  --bg-card:      #19191b;
+  --bg-raised:    #222225;
+  --hairline:     rgba(240, 239, 232, 0.14);
+  --hairline-soft:rgba(240, 239, 232, 0.07);
+  --text-primary:  #f0efe8;
+  --text-secondary: #a9a7a0;
+  --text-muted:   #7c7a74;
+  --accent:       #ff5c35;
+  --accent-hot:   #ff7048;
+  --accent-ink:   #101012;
+  --focus-ring:    #ff5c35;
+
+  --font-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur: 140ms;
+
+  --wrap: 1280px;
+  --gutter: 32px;
+  --col-gap: 32px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: fixed;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.skip:focus-visible { top: 16px; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ic-sm { width: 16px; height: 16px; }
+
+/* ---- visible hairline grid (4 columns) -------------------------- */
+.rulelines {
+  position: absolute;
+  inset: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--col-gap);
+  pointer-events: none;
+}
+.rulelines i { border-left: 1px solid var(--hairline-soft); }
+.rulelines i:last-child { border-right: 1px solid var(--hairline-soft); }
+
+/* ---- layout shell ------------------------------------------------- */
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+main { position: relative; }
+
+/* ---- header ------------------------------------------------------- */
+.site-head {
+  border-bottom: 1px solid var(--hairline);
+  position: relative;
+  z-index: 10;
+}
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.brand-mark { width: 20px; height: 20px; color: var(--text-primary); }
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-desktop { margin-left: 32px; }
+.nav-mobile { display: none; }
+.nav-links a {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 6px 2px;
+  transition: color var(--dur) var(--ease);
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links .ext { display: inline-flex; align-items: center; gap: 6px; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.version {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { background: #2b2b2f; border-color: rgba(240,239,232,0.28); }
+.btn:active { transform: scale(0.98); }
+.btn .ic { color: var(--text-secondary); transition: color var(--dur) var(--ease); }
+.btn:hover .ic { color: var(--text-primary); }
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  height: 56px;
+  padding: 0 24px;
+  gap: 12px;
+}
+.btn-accent:hover { background: var(--accent-hot); border-color: var(--accent-hot); }
+.btn-accent .ic, .btn-accent:hover .ic { color: var(--accent-ink); }
+.btn-accent .btn-main { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+.btn-accent .btn-sub { font-size: 12px; opacity: 0.72; font-weight: 400; }
+
+/* mobile menu (native disclosure, no JS) */
+.nav-menu { position: relative; }
+.nav-menu > summary {
+  list-style: none;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+.nav-menu > summary::-webkit-details-marker { display: none; }
+.nav-menu[open] > summary { background: #2b2b2f; }
+
+/* ---- section head -------------------------------------------------- */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding-top: 8px;
+}
+.sec-head .idx {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-muted);
+  letter-spacing: -0.02em;
+}
+.sec-head h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.sec-head .rule { flex: 1; align-self: center; border-top: 1px solid var(--hairline); }
+
+/* ---- hero ---------------------------------------------------------- */
+.hero {
+  padding-top: 48px;
+  padding-bottom: 96px;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--col-gap);
+  flex: 1;
+  align-items: center;
+  padding-top: 40px;
+}
+.hero-main { grid-column: 1 / span 8; }
+.hero-colophon { grid-column: 10 / span 3; }
+
+.wordmark {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 11vw, 8.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.wordmark .w { display: block; }
+.wordmark .w + .w { margin-left: 0.55em; }
+
+.hero-sub {
+  margin-top: 32px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+.hero-sub strong { color: var(--text-primary); font-weight: 500; }
+
+.hero-actions {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.link-secondary {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--hairline);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.link-secondary:hover { color: var(--text-primary); border-color: var(--text-muted); }
+
+.hero-meta {
+  margin-top: 32px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.hero-meta .dot { color: var(--hairline); }
+
+.colophon {
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.colophon div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.colophon .k { color: var(--text-muted); }
+.colophon .v { text-align: right; }
+
+/* ---- downloads ------------------------------------------------------ */
+.downloads { padding: 96px 0; }
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--col-gap);
+  margin-top: 48px;
+}
+.dl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 24px;
+  min-height: 264px;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.dl-card:hover { border-color: rgba(240,239,232,0.3); background: #1c1c1f; }
+.dl-head { display: flex; align-items: flex-start; gap: 12px; }
+.dl-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  background: var(--bg-raised);
+}
+.dl-icon .ic { width: 18px; height: 18px; }
+.dl-name { font-size: 20px; font-weight: 500; line-height: 1.2; }
+.dl-need {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.dl-card .btn { margin-top: auto; width: 100%; }
+.dl-meta {
+  margin-top: -4px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.reg { position: absolute; width: 12px; height: 12px; }
+.reg::before, .reg::after {
+  content: "";
+  position: absolute;
+  background: var(--text-muted);
+  opacity: 0.55;
+}
+.reg::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.reg::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.reg-tl { top: 5px; left: 5px; }
+.reg-tr { top: 5px; right: 5px; }
+.reg-bl { bottom: 5px; left: 5px; }
+.reg-br { bottom: 5px; right: 5px; }
+
+/* ---- platform notes -------------------------------------------------- */
+.notes { padding: 96px 0; border-top: 1px solid var(--hairline); }
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: var(--col-gap);
+  row-gap: 48px;
+  margin-top: 48px;
+}
+.note { border-top: 1px solid var(--hairline); padding-top: 16px; }
+.note h3 { font-size: 17px; font-weight: 500; }
+.note p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.note kbd {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-primary);
+  background: var(--bg-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+.note kbd .dim { color: var(--text-muted); }
+
+/* ---- features --------------------------------------------------------- */
+.features { padding: 96px 0; border-top: 1px solid var(--hairline); }
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--col-gap);
+  margin-top: 48px;
+}
+.feat h3 {
+  font-size: 17px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.feat h3 .ic { color: var(--text-muted); }
+.feat ul { list-style: none; margin-top: 16px; display: grid; gap: 12px; }
+.feat li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.feat li .ic { margin-top: 2px; color: var(--text-muted); }
+.feat li strong { font-weight: 500; color: var(--text-primary); }
+
+/* ---- footer ---------------------------------------------------------- */
+.site-foot { border-top: 1px solid var(--hairline); padding: 32px 0 40px; }
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.foot-row a { color: var(--text-secondary); text-decoration: none; transition: color var(--dur) var(--ease); }
+.foot-row a:hover { color: var(--text-primary); }
+.foot-notice { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
+.foot-credit { margin-top: 24px; font-size: 11.5px; color: var(--text-muted); opacity: 0.75; }
+
+/* ---- entrance (one theatrical moment: headline words stagger) -------- */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: rise 0.8s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
   }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: radial-gradient(1200px 700px at 70% -10%, rgba(161, 138, 255, 0.10), transparent 60%),
-                radial-gradient(900px 600px at 10% 110%, rgba(129, 99, 255, 0.08), transparent 55%),
-                var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    min-height: 100vh;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
   }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  header.site {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 28px 0 8px;
+}
+
+/* ---- responsive ------------------------------------------------------ */
+@media (max-width: 1080px) {
+  .hero-colophon { display: none; }
+  .hero-main { grid-column: 1 / -1; }
+}
+
+@media (max-width: 960px) {
+  .dl-grid { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  .feat-grid { grid-template-columns: 1fr; row-gap: 48px; }
+}
+
+@media (max-width: 720px) {
+  :root { --gutter: 24px; --col-gap: 24px; }
+
+  .nav-desktop { display: none; }
+  .nav-menu > summary { display: inline-flex; }
+  .nav-menu[open] .nav-mobile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 8px 0 0;
+    position: absolute;
+    right: 0;
+    top: 52px;
+    background: var(--bg-raised);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 12px;
+    min-width: 200px;
+    z-index: 50;
   }
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand img { width: 44px; height: 44px; border-radius: 10px; display: block; }
-  .brand .name { font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
-  .brand .name span { color: var(--accent); }
-  .brand .tagline { font-size: 12.5px; color: var(--text-dim); margin-top: 1px; }
-  .version-pill {
-    font-size: 13px; color: var(--accent); background: var(--accent-soft);
-    border: 1px solid rgba(161, 138, 255, 0.28); padding: 6px 12px; border-radius: 999px;
-    white-space: nowrap;
+  .nav-menu[open] .nav-mobile a { padding: 10px 8px; width: 100%; }
+
+  .rulelines { display: none; }
+
+  .hero { padding-top: 32px; padding-bottom: 64px; }
+  .hero-grid { padding-top: 24px; }
+  .hero-actions { gap: 20px; }
+  .btn-accent { width: 100%; }
+
+  .downloads, .notes, .features { padding: 64px 0; }
+
+  .notes-grid { grid-template-columns: 1fr; row-gap: 36px; }
+}
+
+@media (max-width: 560px) {
+  .dl-grid { grid-template-columns: 1fr; }
+  .header-right .version { display: none; }
+  .sec-head .idx { font-size: 24px; }
+  .sec-head { gap: 14px; }
+  .site-head .wrap { gap: 12px; }
+  .brand-name { font-size: 16px; }
+  .header-right .btn { padding: 0 14px; }
+  .header-right .btn .ic { display: none; }
+  .nav-menu > summary { padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  .hero { padding: 64px 0 30px; max-width: 760px; }
-  .hero h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; font-weight: 750; letter-spacing: -0.02em; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p { margin-top: 18px; font-size: 17px; color: var(--text-dim); max-width: 620px; }
-  .hero .notice {
-    margin-top: 24px; display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(230, 180, 90, 0.08); border: 1px solid rgba(230, 180, 90, 0.30);
-    color: var(--warn); font-size: 14px; padding: 10px 16px; border-radius: 12px;
-  }
-  .notice strong { font-weight: 650; }
-  .downloads { padding: 18px 0 8px; }
-  .downloads h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-  .downloads .sub { color: var(--text-dim); font-size: 14.5px; margin-bottom: 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card {
-    background: linear-gradient(180deg, var(--bg-raise), var(--bg-soft));
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 22px; display: flex; flex-direction: column; gap: 12px;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .card:hover { transform: translateY(-2px); border-color: rgba(161, 138, 255, 0.45); box-shadow: var(--shadow); }
-  .card .os { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
-  .card .os .glyph { font-size: 22px; line-height: 1; }
-  .card .note { font-size: 13.5px; color: var(--text-dim); flex: 1; }
-  .card .note .tag { display: inline-block; font-size: 11.5px; font-weight: 650; letter-spacing: 0.02em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
-  .tag.mac { background: rgba(161, 138, 255, 0.14); color: var(--accent); }
-  .tag.win { background: rgba(123, 216, 143, 0.12); color: var(--ok); }
-  .tag.android { background: rgba(123, 216, 143, 0.12); color: var(--ok); }
-  .tag.ios { background: rgba(230, 180, 90, 0.12); color: var(--warn); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
-    color: #fff; font-weight: 650; font-size: 14.5px; text-decoration: none;
-    padding: 12px 16px; border-radius: 12px; transition: filter 0.15s ease;
-  }
-  .btn:hover { filter: brightness(1.08); }
-  .btn.secondary { background: var(--bg-raise); border: 1px solid var(--border); color: var(--text); }
-  .btn.secondary:hover { border-color: rgba(161, 138, 255, 0.45); filter: none; }
-  .card .meta { font-size: 12px; color: var(--text-dim); }
-  .platform-notes { padding: 40px 0 10px; }
-  .platform-notes h2 { font-size: 20px; font-weight: 700; margin-bottom: 18px; }
-  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-  .note-box { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; font-size: 14px; color: var(--text-dim); }
-  .note-box strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 14.5px; }
-  .note-box ul { margin: 8px 0 0 18px; display: grid; gap: 4px; }
-  .about { padding: 44px 0 10px; }
-  .about h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; }
-  .about .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .about .col { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-size: 14px; color: var(--text-dim); }
-  .about .col strong { color: var(--text); display: block; margin-bottom: 6px; }
-  .about ul { margin: 4px 0 0 18px; display: grid; gap: 5px; }
-  footer.site { margin-top: 56px; border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--text-dim); font-size: 13.5px; }
-  footer.site .row { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
-  footer.site a { color: var(--accent); text-decoration: none; }
-  footer.site a:hover { text-decoration: underline; }
-  @media (max-width: 640px) {
-    .hero { padding-top: 44px; }
-    .version-pill { display: none; }
-    .card { padding: 18px; }
-  }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="site">
-    <div class="brand">
-      <img src="icon.svg" alt="SONARA Studio icon" />
-      <div>
-        <div class="name">SONARA<span> Studio</span></div>
-        <div class="tagline">Music production for your own machine</div>
-      </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9"/><path d="M4 16a2 2 0 0 0-2 2 2 2 0 0 0 2 2h16a2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M10 14h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></symbol>
+    <symbol id="i-fileaudio" viewBox="0 0 24 24"><path d="M17.5 22h.5a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M2 19a2 2 0 1 1 4 0v1a2 2 0 1 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 1 1-4 0v-1a2 2 0 1 1 4 0"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="m5.1 8-2.9-.8"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sonara Studio — home">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" transform="skewX(-14)"><rect x="3" y="5" width="1.8" height="14"/><rect x="6" y="4" width="1.8" height="16"/><rect x="9" y="6" width="1.8" height="12"/><rect x="12" y="3" width="1.8" height="18"/><rect x="15" y="5" width="1.8" height="14"/><rect x="18" y="4" width="1.8" height="16"/><rect x="21" y="6" width="1.8" height="12"/></g></svg>
+      <span class="brand-name">Sonara Studio</span>
+    </a>
+
+    <nav class="nav-links nav-desktop" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#platform-notes">Platform notes</a>
+      <a class="ext" href="https://github.com/EdwardJarman/CMUSIC" target="_blank" rel="noopener">Source<svg class="ic ic-sm"><use href="#i-external"/></svg></a>
+    </nav>
+
+    <details class="nav-menu">
+      <summary><svg class="ic"><use href="#i-menu"/></svg>Menu</summary>
+      <nav class="nav-links nav-mobile" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#platform-notes">Platform notes</a>
+        <a class="ext" href="https://github.com/EdwardJarman/CMUSIC" target="_blank" rel="noopener">Source<svg class="ic ic-sm"><use href="#i-external"/></svg></a>
+      </nav>
+    </details>
+
+    <div class="header-right">
+      <span class="version mono">v1.1.0</span>
+      <a class="btn" href="#downloads"><svg class="ic"><use href="#i-download"/></svg>Download</a>
     </div>
-    <div class="version-pill">v1.1.0</div>
-  </header>
+  </div>
+</header>
 
-  <section class="hero">
-    <h1>Make music with <em>SONARA Studio</em> — on your desktop or phone.</h1>
-    <p>
-      SONARA Studio is a full music production app: drum kits and synths, a piano roll,
-      mixer, microphone recording, and project export to WAV. It runs entirely on your
-      device — the same engine that powers the studio, packaged natively for each platform.
-    </p>
-    <div class="notice">
-      <strong>Note:</strong> SONARA Studio is a downloadable app. There is no in-browser
-      version — the web app is not available.
-    </div>
-  </section>
+<main id="main">
 
-  <section class="downloads">
-    <h2>Downloads</h2>
-    <p class="sub">Pick your platform. Build v1.1.0 — includes landscape UI improvements and native packaging.</p>
-    <div class="grid">
+  <!-- visible hairline grid -->
+  <div class="rulelines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-      <div class="card">
-        <div class="os"><span class="glyph">&#63743;</span> macOS</div>
-        <div class="note">
-          <span class="tag mac">Apple Silicon</span><br />
-          Native arm64 build for Macs with M1 (or newer) chips. DMG installer; drag to Applications.
+  <!-- 01 · hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="sec-head">
+        <span class="idx" aria-hidden="true">01</span>
+        <span class="rule"></span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-main">
+          <h1 class="wordmark" id="hero-title">
+            <span class="w enter" style="--i:0">Sonara</span>
+            <span class="w enter" style="--i:1">Studio</span>
+          </h1>
+
+          <p class="hero-sub enter" style="--i:2"><strong>Music production for your own machine.</strong><br>
+          A full studio — drum kits and synth patterns, piano roll, mixer, microphone recording and WAV export. Everything runs on-device.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-accent enter" style="--i:3" href="#downloads">
+              <svg class="ic"><use href="#i-download"/></svg>
+              <span class="btn-main">Download Sonara<span class="btn-sub">free · open source · v1.1.0</span></span>
+            </a>
+            <a class="link-secondary enter" style="--i:4" href="#platform-notes">See platform notes</a>
+          </div>
+
+          <p class="hero-meta mono enter" style="--i:5">
+            <span>v1.1.0</span><span class="dot">·</span>
+            <span>Released 2026-12-23</span><span class="dot">·</span>
+            <span>Not playable in a browser</span>
+          </p>
         </div>
-        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-macOS-arm64.dmg">Download for macOS &darr;</a>
-        <div class="meta">SONARA-macOS-arm64.dmg · ~126 MB</div>
-      </div>
 
-      <div class="card">
-        <div class="os"><span class="glyph">&#9866;</span> Windows</div>
-        <div class="note">
-          <span class="tag win">x64</span><br />
-          Installer for 64-bit Windows 10/11. No web runtime needed — it's a standalone app.
-        </div>
-        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Windows-x64.exe">Download for Windows &darr;</a>
-        <div class="meta">SONARA-Windows-x64.exe · ~128 MB</div>
-      </div>
-
-      <div class="card">
-        <div class="os"><span class="glyph">&#129302;</span> Android</div>
-        <div class="note">
-          <span class="tag android">APK</span><br />
-          Sideload the APK on your Android phone or tablet (8.0+).
-        </div>
-        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Android.apk">Download for Android &darr;</a>
-        <div class="meta">SONARA-Android.apk · ~4 MB</div>
-      </div>
-
-      <div class="card">
-        <div class="os"><span class="glyph">&#63743;</span> iOS</div>
-        <div class="note">
-          <span class="tag ios">Unsigned IPA</span><br />
-          Sideload with AltStore or Sideloadly. Not signed by Apple — see notes below.
-        </div>
-        <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-iOS-unsigned.ipa">Download for iOS &darr;</a>
-        <div class="meta">SONARA-iOS-unsigned.ipa · ~1.1 MB</div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="platform-notes">
-    <h2>Platform notes</h2>
-    <div class="notes">
-      <div class="note-box">
-        <strong>macOS</strong>
-        <ul>
-          <li>Requires Apple Silicon (M1 or newer); arm64 build.</li>
-          <li>Ad-hoc signed. If Gatekeeper warns, right-click &rarr; Open, or run <code>xattr -cr /Applications/SONARA.app</code>.</li>
-        </ul>
-      </div>
-      <div class="note-box">
-        <strong>Windows</strong>
-        <ul>
-          <li>64-bit Windows 10/11.</li>
-          <li>If SmartScreen prompts, choose More info &rarr; Run anyway.</li>
-        </ul>
-      </div>
-      <div class="note-box">
-        <strong>Android</strong>
-        <ul>
-          <li>Sideload: transfer the APK, allow "Install unknown apps" for your file manager, then install.</li>
-          <li>Debug-signed build — not a Play Store release. Play distribution needs a signing key and a Play Console account.</li>
-        </ul>
-      </div>
-      <div class="note-box">
-        <strong>iOS</strong>
-        <ul>
-          <li>The IPA is unsigned, so it can't be installed from the App Store.</li>
-          <li>Sideload with AltStore or Sideloadly using your Apple ID (an Apple ID is free).</li>
-          <li>For a direct install, an Apple Developer account (US$99/yr) plus a signing certificate and provisioning profile are needed.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="about">
-    <h2>What's inside v1.1.0</h2>
-    <div class="cols">
-      <div class="col">
-        <strong>Landscape improvements</strong>
-        <ul>
-          <li>Optimized mobile layouts for landscape orientation.</li>
-          <li>Touch-target sizing for mixer, keyboard, and piano-roll controls.</li>
-          <li>Better use of screen space on tablets and phones.</li>
-        </ul>
-      </div>
-      <div class="col">
-        <strong>Studio features</strong>
-        <ul>
-          <li>Drum kits and synth instruments with linked patterns.</li>
-          <li>Piano roll editor with velocity control.</li>
-          <li>Mixer with pan, volume, delay, and reverb sends.</li>
-          <li>Microphone recording and WAV export.</li>
-          <li>Autosave and portable project files (.sonara).</li>
-        </ul>
-      </div>
-      <div class="col">
-        <strong>Native packaging</strong>
-        <ul>
-          <li>Desktop: Electron apps for macOS (DMG) and Windows (installer).</li>
-          <li>Mobile: Capacitor wrappers for Android (APK) and iOS (IPA).</li>
-          <li>Everything runs locally — no account, no cloud, no server.</li>
-        </ul>
+        <aside class="hero-colophon enter" style="--i:6" aria-label="Release facts">
+          <div class="colophon mono">
+            <div><span class="k">Edition</span><span class="v">1.1.0</span></div>
+            <div><span class="k">Status</span><span class="v">Free · open source</span></div>
+            <div><span class="k">Storage</span><span class="v">Local-only</span></div>
+            <div><span class="k">Account</span><span class="v">None</span></div>
+            <div><span class="k">Cloud</span><span class="v">None</span></div>
+            <div><span class="k">Platforms</span><span class="v">macOS · Windows</span></div>
+            <div><span class="k">Mobile</span><span class="v">Android · iOS</span></div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <footer class="site">
-    <div class="row">
-      <span>&copy; 2026 SONARA</span>
-      <a href="https://github.com/EdwardJarman/CMUSIC">Source on GitHub</a>
-      <a href="https://github.com/EdwardJarman/CMUSIC/releases">All releases</a>
-      <span>SONARA Studio is a downloadable application. It is not playable in the browser.</span>
-    </div>
-  </footer>
+  <!-- 02 · downloads -->
+  <section class="downloads" id="downloads" aria-labelledby="downloads-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx" aria-hidden="true">02</span>
+        <h2 id="downloads-title">Downloads</h2>
+        <span class="rule"></span>
+      </div>
 
-</div>
+      <div class="dl-grid">
+
+        <article class="dl-card">
+          <span class="reg reg-tl" aria-hidden="true"></span>
+          <span class="reg reg-tr" aria-hidden="true"></span>
+          <span class="reg reg-bl" aria-hidden="true"></span>
+          <span class="reg reg-br" aria-hidden="true"></span>
+          <div class="dl-head">
+            <span class="dl-icon"><svg class="ic"><use href="#i-monitor"/></svg></span>
+            <div>
+              <h3 class="dl-name">macOS</h3>
+              <p class="dl-need mono">Apple Silicon · M1+</p>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-macOS-arm64.dmg">
+            <svg class="ic"><use href="#i-download"/></svg>Download .dmg
+          </a>
+          <p class="dl-meta mono">SONARA-macOS-arm64.dmg · 132 MB · sha256 5fbde8b3…</p>
+        </article>
+
+        <article class="dl-card">
+          <span class="reg reg-tl" aria-hidden="true"></span>
+          <span class="reg reg-tr" aria-hidden="true"></span>
+          <span class="reg reg-bl" aria-hidden="true"></span>
+          <span class="reg reg-br" aria-hidden="true"></span>
+          <div class="dl-head">
+            <span class="dl-icon"><svg class="ic"><use href="#i-laptop"/></svg></span>
+            <div>
+              <h3 class="dl-name">Windows</h3>
+              <p class="dl-need mono">64-bit Windows 10/11</p>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Windows-x64.exe">
+            <svg class="ic"><use href="#i-download"/></svg>Download .exe
+          </a>
+          <p class="dl-meta mono">SONARA-Windows-x64.exe · 134 MB · sha256 d82612f8…</p>
+        </article>
+
+        <article class="dl-card">
+          <span class="reg reg-tl" aria-hidden="true"></span>
+          <span class="reg reg-tr" aria-hidden="true"></span>
+          <span class="reg reg-bl" aria-hidden="true"></span>
+          <span class="reg reg-br" aria-hidden="true"></span>
+          <div class="dl-head">
+            <span class="dl-icon"><svg class="ic"><use href="#i-smartphone"/></svg></span>
+            <div>
+              <h3 class="dl-name">Android</h3>
+              <p class="dl-need mono">Android 8.0+ · sideload APK</p>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Android.apk">
+            <svg class="ic"><use href="#i-download"/></svg>Download .apk
+          </a>
+          <p class="dl-meta mono">SONARA-Android.apk · 4 MB · sha256 f1935d02…</p>
+        </article>
+
+        <article class="dl-card">
+          <span class="reg reg-tl" aria-hidden="true"></span>
+          <span class="reg reg-tr" aria-hidden="true"></span>
+          <span class="reg reg-bl" aria-hidden="true"></span>
+          <span class="reg reg-br" aria-hidden="true"></span>
+          <div class="dl-head">
+            <span class="dl-icon"><svg class="ic"><use href="#i-tablet"/></svg></span>
+            <div>
+              <h3 class="dl-name">iOS</h3>
+              <p class="dl-need mono">iOS · unsigned IPA</p>
+            </div>
+          </div>
+          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-iOS-unsigned.ipa">
+            <svg class="ic"><use href="#i-download"/></svg>Download .ipa
+          </a>
+          <p class="dl-meta mono">SONARA-iOS-unsigned.ipa · 1.2 MB · sha256 155bb232…</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · platform notes -->
+  <section class="notes" id="platform-notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx" aria-hidden="true">03</span>
+        <h2 id="notes-title">Platform notes</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note">
+          <h3>macOS</h3>
+          <p>Apple Silicon only — M1 and later. The app is ad-hoc signed, so if Gatekeeper warns, right-click and choose Open, or clear the quarantine flag:</p>
+          <kbd>xattr -cr /Applications/SONARA.app</kbd>
+        </div>
+
+        <div class="note">
+          <h3>Windows</h3>
+          <p>64-bit Windows 10/11. If SmartScreen prompts, select More info, then Run anyway.</p>
+        </div>
+
+        <div class="note">
+          <h3>Android</h3>
+          <p>Sideload: allow “Install unknown apps” for your file manager, then install the APK. The build is debug-signed — not a Play Store release.</p>
+        </div>
+
+        <div class="note">
+          <h3>iOS</h3>
+          <p>Unsigned — install with AltStore or Sideloadly using a free Apple ID. Direct install requires an Apple Developer account (US$99/yr).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · features -->
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx" aria-hidden="true">04</span>
+        <h2 id="features-title">What's inside v1.1.0</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat">
+          <h3><svg class="ic"><use href="#i-music"/></svg>Studio</h3>
+          <ul>
+            <li><svg class="ic"><use href="#i-music"/></svg><span>Drum kits and <strong>synth instruments</strong> with linked patterns</span></li>
+            <li><svg class="ic"><use href="#i-keyboard"/></svg><span><strong>Piano roll</strong> editor with velocity control</span></li>
+            <li><svg class="ic"><use href="#i-sliders"/></svg><span><strong>Mixer</strong> with pan, volume, delay and reverb sends</span></li>
+            <li><svg class="ic"><use href="#i-mic"/></svg><span><strong>Microphone recording</strong></span></li>
+            <li><svg class="ic"><use href="#i-fileaudio"/></svg><span><strong>WAV export</strong></span></li>
+          </ul>
+        </div>
+
+        <div class="feat">
+          <h3><svg class="ic"><use href="#i-grid"/></svg>New in v1.1.0</h3>
+          <ul>
+            <li><svg class="ic"><use href="#i-grid"/></svg><span><strong>Landscape-optimized</strong> mobile layouts</span></li>
+            <li><svg class="ic"><use href="#i-pointer"/></svg><span><strong>Touch-target sizing</strong> for mixer, keyboard and piano roll</span></li>
+            <li><svg class="ic"><use href="#i-tablet"/></svg><span>Better <strong>tablet and phone</strong> screen use</span></li>
+          </ul>
+        </div>
+
+        <div class="feat">
+          <h3><svg class="ic"><use href="#i-drive"/></svg>Local & portable</h3>
+          <ul>
+            <li><svg class="ic"><use href="#i-drive"/></svg><span>Runs entirely <strong>on-device</strong> — no account, no cloud, no server</span></li>
+            <li><svg class="ic"><use href="#i-save"/></svg><span><strong>Autosave</strong></span></li>
+            <li><svg class="ic"><use href="#i-package"/></svg><span>Portable project files (<strong>.sonara</strong>)</span></li>
+            <li><svg class="ic"><use href="#i-laptop"/></svg><span>Native packaging — <strong>Electron</strong> for macOS/Windows, <strong>Capacitor</strong> for Android/iOS</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-row mono">
+      <span>© 2026 Sonara</span>
+      <a href="https://github.com/EdwardJarman/CMUSIC" target="_blank" rel="noopener">Source on GitHub</a>
+      <a href="https://github.com/EdwardJarman/CMUSIC/releases" target="_blank" rel="noopener">All releases</a>
+      <span>Sonara Studio is a downloadable application. It is not playable in the browser.</span>
+    </div>
+    <p class="foot-credit mono">Design practice per unslop by Damir Sokolovsky (CC BY 4.0)</p>
+  </div>
+</footer>
+
 </body>
 </html>
