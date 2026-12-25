@@ -16,6 +16,7 @@ export interface BottomMixerProps {
     running: boolean;
   };
   defaultCollapsed?: boolean;
+  compact?: boolean;
 }
 
 function clamp(v: number, min: number, max: number): number {
@@ -40,6 +41,7 @@ const VerticalFader: React.FC<{
   defaultValue?: number;
   muted?: boolean;
   accentColor?: string;
+  large?: boolean;
   onChange: (v: number) => void;
 }> = ({
   label,
@@ -47,8 +49,12 @@ const VerticalFader: React.FC<{
   defaultValue = 0.8,
   muted = false,
   accentColor = "var(--accent, #a18aff)",
+  large = false,
   onChange,
 }) => {
+  const L = large
+    ? { h: 90, w: 28, tw: 24, th: 16, mb: 7 }
+    : { h: 76, w: 20, tw: 18, th: 11, mb: 6 };
   const trackRef = useRef<HTMLDivElement | null>(null);
   const draggingRef = useRef<{ startY: number; startVal: number } | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -103,8 +109,9 @@ const VerticalFader: React.FC<{
         {/* Subtle dB scale tick marks */}
         <div
           aria-hidden="true"
-          className="flex flex-col justify-between h-[76px] py-0.5 text-[7.5px] font-mono leading-none text-right"
+          className="flex flex-col justify-between py-0.5 text-[7.5px] font-mono leading-none text-right"
           style={{
+            height: L.h,
             color: "#5b6072",
             fontFamily: 'ui-monospace, "Liberation Mono", monospace',
           }}
@@ -131,12 +138,14 @@ const VerticalFader: React.FC<{
           onPointerCancel={handlePointerUp}
           onKeyDown={handleKeyDown}
           onDoubleClick={() => onChange(defaultValue)}
-          className="relative h-[76px] w-5 flex items-center justify-center cursor-ns-resize outline-none"
+          className="relative flex items-center justify-center cursor-ns-resize outline-none"
+          style={{ touchAction: "none", width: L.w, height: L.h }}
         >
           {/* Recessed fader slot */}
           <div
-            className="h-full w-1.5 rounded-full overflow-hidden relative"
+            className="h-full rounded-full overflow-hidden relative"
             style={{
+              width: L.w * 0.22,
               backgroundColor: "#121419",
               border: "1px solid #262832",
               boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.7)",
@@ -156,9 +165,9 @@ const VerticalFader: React.FC<{
           <div
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
             style={{
-              bottom: `calc(${pct}% - 6px)`,
-              width: 18,
-              height: 11,
+              bottom: `calc(${pct}% - ${L.mb}px)`,
+              width: L.tw,
+              height: L.th,
               borderRadius: 3,
               background: dragging
                 ? "linear-gradient(180deg, #434759 0%, #2a2d3a 100%)"
@@ -192,17 +201,23 @@ const VerticalFader: React.FC<{
 
 const SEGMENT_COUNT = 14;
 
-const SegmentedPeakMeter: React.FC<{ peak: number; stereo?: boolean }> = ({
+const SegmentedPeakMeter: React.FC<{ peak: number; stereo?: boolean; large?: boolean }> = ({
   peak,
   stereo = false,
+  large = false,
 }) => {
   const clamped = clamp(peak, 0, 1);
+  const H = large ? 90 : 76;
+  const W = large ? 8 : 7;
+  const segH = large ? 4 : 3.5;
   const renderBar = (level: number, keyPrefix: string) => {
     const litCount = Math.round(level * SEGMENT_COUNT);
     return (
       <div
-        className="flex flex-col-reverse justify-between h-[76px] w-[7px] rounded-sm p-[1.5px]"
+        className="flex flex-col-reverse justify-between rounded-sm p-[1.5px]"
         style={{
+          height: H,
+          width: W,
           backgroundColor: "#101218",
           border: "1px solid #262832",
         }}
@@ -217,7 +232,7 @@ const SegmentedPeakMeter: React.FC<{ peak: number; stereo?: boolean }> = ({
               key={`${keyPrefix}-${idx}`}
               className="block w-full rounded-[1px]"
               style={{
-                height: 3.5,
+                height: segH,
                 backgroundColor: lit ? litColor : "#1d202a",
                 boxShadow: lit ? `0 0 4px ${litColor}` : "none",
                 transition: "background-color 45ms linear",
@@ -246,8 +261,12 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
   onMasterVol,
   meters,
   defaultCollapsed = false,
+  compact = false,
 }) => {
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  const msSize = compact
+    ? { minWidth: 40, minHeight: 30, fontSize: 11, borderRadius: 5, padding: "0 6px" }
+    : { width: 18, height: 16, fontSize: 9, borderRadius: 3, padding: 0 };
+const [collapsed, setCollapsed] = useState(defaultCollapsed);
   const [synthMuted, setSynthMuted] = useState(false);
   const [synthSolo, setSynthSolo] = useState(false);
   const preMuteVolRef = useRef<number>(synthVol > 0.01 ? synthVol : 0.78);
@@ -279,8 +298,8 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
 
   return (
     <div
-      className="select-none shrink-0 sonora-mixer"
-      style={{
+      className={"select-none shrink-0 sonora-mixer" + (compact ? " mixer-compact" : "")}
+    style={{
         backgroundColor: "#12141a",
         borderTop: "1px solid #30323b",
       }}
@@ -296,11 +315,11 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
         <button
           type="button"
           onClick={() => setCollapsed((c) => !c)}
-          className="sonora-btn"
+          className="sonora-btn mx-headbtn"
           style={{
             minHeight: 0,
-            height: 22,
-            padding: "0 4px",
+            height: compact ? 32 : 22,
+            padding: "0 8px",
             gap: 4,
             borderRadius: 4,
             backgroundColor: "transparent",
@@ -341,14 +360,15 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
       {/* Mixer Channel Strips */}
       {!collapsed && (
         <div
-          className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5"
+          className={compact ? "mx-strips flex items-center gap-3 py-2.5" : "flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5"}
           style={{ backgroundColor: "#12141a" }}
         >
-          <div className="flex flex-wrap items-stretch gap-3">
+          <div className={compact ? "mx-strips-inner flex items-stretch gap-3" : "flex flex-wrap items-stretch gap-3"}>
             {/* Synth 1 Channel Strip */}
             <div
-              className="flex items-center gap-3 rounded-lg px-3 py-2 relative overflow-hidden"
+              className="mx-strip flex items-center gap-3 rounded-lg px-3 py-2 relative overflow-hidden"
               style={{
+                minWidth: compact ? 216 : undefined,
                 backgroundColor: "#1c1e25",
                 border: "1px solid #30323b",
                 boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.03)",
@@ -376,12 +396,7 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
                       onClick={handleToggleMute}
                       className="sonora-btn-icon"
                       style={{
-                        minHeight: 0,
-                        width: 18,
-                        height: 16,
-                        padding: 0,
-                        borderRadius: 3,
-                        fontSize: 9,
+                        ...msSize,
                         fontWeight: 700,
                         fontFamily: 'ui-monospace, "Liberation Mono", monospace',
                         backgroundColor: synthMuted ? "rgba(255, 155, 115, 0.22)" : "#121419",
@@ -400,12 +415,7 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
                       onClick={() => setSynthSolo((s) => !s)}
                       className="sonora-btn-icon"
                       style={{
-                        minHeight: 0,
-                        width: 18,
-                        height: 16,
-                        padding: 0,
-                        borderRadius: 3,
-                        fontSize: 9,
+                        ...msSize,
                         fontWeight: 700,
                         fontFamily: 'ui-monospace, "Liberation Mono", monospace',
                         backgroundColor: synthSolo ? "rgba(255, 212, 110, 0.22)" : "#121419",
@@ -426,9 +436,10 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
                     value={synthVol}
                     defaultValue={0.78}
                     muted={synthMuted}
+                    large={compact}
                     onChange={handleSynthVolChange}
                   />
-                  <SegmentedPeakMeter peak={synthMuted ? 0 : meters.synthPeak} />
+                  <SegmentedPeakMeter large={compact} peak={synthMuted ? 0 : meters.synthPeak} />
                 </div>
               </div>
 
@@ -444,7 +455,7 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
                   step={0.01}
                   defaultValue={0}
                   bipolar
-                  size={38}
+                  size={compact ? 52 : 38}
                   format={formatPan}
                   onChange={onSynthPan}
                 />
@@ -453,8 +464,9 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
 
             {/* Master Channel Strip */}
             <div
-              className="flex items-center gap-3 rounded-lg px-3 py-2 relative overflow-hidden"
+              className="mx-strip flex items-center gap-3 rounded-lg px-3 py-2 relative overflow-hidden"
               style={{
+                minWidth: compact ? 216 : undefined,
                 backgroundColor: "#1c1e25",
                 border: meters.limiting
                   ? "1px solid rgba(255, 212, 110, 0.55)"
@@ -498,16 +510,17 @@ export const BottomMixer: React.FC<BottomMixerProps> = ({
                     value={masterVol}
                     defaultValue={0.88}
                     accentColor="#58e8a3"
+                    large={compact}
                     onChange={onMasterVol}
                   />
-                  <SegmentedPeakMeter peak={meters.masterPeak} stereo />
+                  <SegmentedPeakMeter large={compact} peak={meters.masterPeak} stereo />
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right Engine & Limiter Readout */}
-          <div className="flex flex-col items-end gap-1.5 text-right ml-auto">
+          <div className="mx-readout flex flex-col items-end gap-1.5 text-right ml-auto">
             <div
               className="inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] font-medium"
               style={{

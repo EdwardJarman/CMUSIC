@@ -103,7 +103,7 @@ export default function Arrangement({
   const [snap, set] = useState(16),
     length = p.bars * 16,
     total = Math.ceil(p.bars / zoom),
-    interval = total > 48 ? 4 : total > 20 ? 2 : 1;
+    interval = total > 120 ? 8 : total > 48 ? 4 : total > 20 ? 2 : 1;
   const pos = (el: HTMLElement, x: number) =>
     ((x - el.getBoundingClientRect().left) / el.clientWidth) * length;
   const grid = (x: number, free = false) => {
@@ -148,19 +148,19 @@ export default function Arrangement({
           <ChevronDown />
         </label>
         <em />
-        <button title="Zoom out" onClick={() => magnify(zoom / 1.25)}>
+        <button title="Zoom out" onClick={() => magnify(zoom / 1.35)}>
           <Minus />
         </button>
         <input
           type="range"
-          title="Zoom"
-          min="1"
-          max="6"
-          step=".01"
+          title={"Zoom " + Math.round(zoom*100) + "%"}
+          min="0.2"
+          max="8"
+          step="0.05"
           value={zoom}
           onChange={(e) => magnify(+e.target.value)}
         />
-        <button title="Zoom in" onClick={() => magnify(zoom * 1.25)}>
+        <button title="Zoom in" onClick={() => magnify(zoom * 1.35)}>
           <ZoomIn />
         </button>
       </div>
