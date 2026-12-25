@@ -1,846 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Sonara Studio — music production for your own machine</title>
-<meta name="description" content="Sonara Studio is a free, open-source music production app that runs entirely on your own machine. Drum kits and synth instruments, piano roll, mixer, WAV export. For macOS, Windows, Android and iOS.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23f0efe8' transform='skewX(-14)'%3E%3Crect x='3' y='5' width='1.8' height='14'/%3E%3Crect x='6' y='4' width='1.8' height='16'/%3E%3Crect x='9' y='6' width='1.8' height='12'/%3E%3Crect x='12' y='3' width='1.8' height='18'/%3E%3Crect x='15' y='5' width='1.8' height='14'/%3E%3Crect x='18' y='4' width='1.8' height='16'/%3E%3Crect x='21' y='6' width='1.8' height='12'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.gstatic.com/l/font?kit=3y9U6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMnuECoAsyJBOm_OJWifiD30YfKfjZZoLvcXl-Molss4KHt0&skey=7f69194495102d00&v=v10" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="https://fonts.gstatic.com/l/font?kit=or3NQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KPxYzNiCp1OUedn8zbXmTkiSlcuFog&skey=f2030a904b731103&v=v6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Geist+Mono:wght@400..500&display=swap">
-<style>
-/* ------------------------------------------------------------------ */
-/* Direction C — "Poster" (brutalist typographic).                     */
-/* unSLOP by Damir Sokolovsky (CC BY 4.0) — practice distilled;        */
-/* interfaces.dev entrance pattern (opacity+blur+rise, stagger).       */
-/* ------------------------------------------------------------------ */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SONARA Studio: make a song on your own machine</title>
+<meta name="description" content="A free, open-source music studio that runs on your own computer or phone. Drums, synths, piano roll, recording, mixer and WAV export."><meta name="theme-color" content="#17181e"><link rel="canonical" href="https://edwardjarman.github.io/CMUSIC/">
+<meta property="og:type" content="website"><meta property="og:title" content="SONARA Studio"><meta property="og:description" content="A free, open-source music studio that runs on your own computer or phone. Drums, synths, piano roll, recording, mixer and WAV export."><meta property="og:url" content="https://edwardjarman.github.io/CMUSIC/"><meta property="og:image" content="https://edwardjarman.github.io/CMUSIC/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="assets/onest-latin.woff2" as="font" type="font/woff2" crossorigin><style>
 
-:root {
-  --bg-page:      #101012;
-  --bg-card:      #19191b;
-  --bg-raised:    #222225;
-  --hairline:     rgba(240, 239, 232, 0.14);
-  --hairline-soft:rgba(240, 239, 232, 0.07);
-  --text-primary:  #f0efe8;
-  --text-secondary: #a9a7a0;
-  --text-muted:   #7c7a74;
-  --accent:       #ff5c35;
-  --accent-hot:   #ff7048;
-  --accent-ink:   #101012;
-  --focus-ring:    #ff5c35;
-
-  --font-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --font-mono:    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --dur: 140ms;
-
-  --wrap: 1280px;
-  --gutter: 32px;
-  --col-gap: 32px;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-  color-scheme: dark;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg-page);
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: 15px;
-  line-height: 1.55;
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
   font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  font-display: swap;
+  src: url(assets/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-::selection { background: var(--accent); color: var(--accent-ink); }
-
-a { color: inherit; }
-
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.skip {
-  position: fixed;
-  top: -48px;
-  left: 16px;
-  z-index: 100;
-  background: var(--bg-raised);
-  color: var(--text-primary);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  padding: 8px 16px;
-  font-size: 14px;
-  text-decoration: none;
-}
-.skip:focus-visible { top: 16px; }
-
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.ic {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ic-sm { width: 16px; height: 16px; }
-
-/* ---- visible hairline grid (4 columns) -------------------------- */
-.rulelines {
-  position: absolute;
-  inset: 0 var(--gutter);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  column-gap: var(--col-gap);
-  pointer-events: none;
-}
-.rulelines i { border-left: 1px solid var(--hairline-soft); }
-.rulelines i:last-child { border-right: 1px solid var(--hairline-soft); }
-
-/* ---- layout shell ------------------------------------------------- */
-.wrap {
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-main { position: relative; }
-
-/* ---- header ------------------------------------------------------- */
-.site-head {
-  border-bottom: 1px solid var(--hairline);
-  position: relative;
-  z-index: 10;
-}
-.site-head .wrap {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 72px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-.brand-mark { width: 20px; height: 20px; color: var(--text-primary); }
-.brand-name {
-  font-size: 18px;
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.nav-desktop { margin-left: 32px; }
-.nav-mobile { display: none; }
-.nav-links a {
-  font-size: 15px;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 6px 2px;
-  transition: color var(--dur) var(--ease);
-}
-.nav-links a:hover { color: var(--text-primary); }
-.nav-links .ext { display: inline-flex; align-items: center; gap: 6px; }
-.header-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
-.version {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  letter-spacing: 0.01em;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 4px;
-  border: 1px solid var(--hairline);
-  background: var(--bg-raised);
-  color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
-  -webkit-tap-highlight-color: transparent;
-}
-.btn:hover { background: #2b2b2f; border-color: rgba(240,239,232,0.28); }
-.btn:active { transform: scale(0.98); }
-.btn .ic { color: var(--text-secondary); transition: color var(--dur) var(--ease); }
-.btn:hover .ic { color: var(--text-primary); }
-
-.btn-accent {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  height: 56px;
-  padding: 0 24px;
-  gap: 12px;
-}
-.btn-accent:hover { background: var(--accent-hot); border-color: var(--accent-hot); }
-.btn-accent .ic, .btn-accent:hover .ic { color: var(--accent-ink); }
-.btn-accent .btn-main { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
-.btn-accent .btn-sub { font-size: 12px; opacity: 0.72; font-weight: 400; }
-
-/* mobile menu (native disclosure, no JS) */
-.nav-menu { position: relative; }
-.nav-menu > summary {
-  list-style: none;
-  display: none;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  background: var(--bg-raised);
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  user-select: none;
-}
-.nav-menu > summary::-webkit-details-marker { display: none; }
-.nav-menu[open] > summary { background: #2b2b2f; }
-
-/* ---- section head -------------------------------------------------- */
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  padding-top: 8px;
-}
-.sec-head .idx {
-  font-family: var(--font-mono);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--text-muted);
-  letter-spacing: -0.02em;
-}
-.sec-head h2 {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.sec-head .rule { flex: 1; align-self: center; border-top: 1px solid var(--hairline); }
-
-/* ---- hero ---------------------------------------------------------- */
-.hero {
-  padding-top: 48px;
-  padding-bottom: 96px;
-  min-height: calc(100vh - 72px);
-  display: flex;
-  flex-direction: column;
-}
-.hero-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--col-gap);
-  flex: 1;
-  align-items: center;
-  padding-top: 40px;
-}
-.hero-main { grid-column: 1 / span 8; }
-.hero-colophon { grid-column: 10 / span 3; }
-
-.wordmark {
-  font-weight: 600;
-  font-size: clamp(2.5rem, 11vw, 8.75rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.wordmark .w { display: block; }
-.wordmark .w + .w { margin-left: 0.55em; }
-
-.hero-sub {
-  margin-top: 32px;
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  max-width: 36rem;
-  text-wrap: pretty;
-}
-.hero-sub strong { color: var(--text-primary); font-weight: 500; }
-
-.hero-actions {
-  margin-top: 40px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-.link-secondary {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 8px 2px;
-  border-bottom: 1px solid var(--hairline);
-  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-.link-secondary:hover { color: var(--text-primary); border-color: var(--text-muted); }
-
-.hero-meta {
-  margin-top: 32px;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-}
-.hero-meta .dot { color: var(--hairline); }
-
-.colophon {
-  border-top: 1px solid var(--hairline);
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-.colophon div {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--hairline);
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-.colophon .k { color: var(--text-muted); }
-.colophon .v { text-align: right; }
-
-/* ---- downloads ------------------------------------------------------ */
-.downloads { padding: 96px 0; }
-.dl-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  column-gap: var(--col-gap);
-  margin-top: 48px;
-}
-.dl-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  padding: 24px;
-  min-height: 264px;
-  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
-}
-.dl-card:hover { border-color: rgba(240,239,232,0.3); background: #1c1c1f; }
-.dl-head { display: flex; align-items: flex-start; gap: 12px; }
-.dl-icon {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  display: grid;
-  place-items: center;
-  color: var(--text-secondary);
-  background: var(--bg-raised);
-}
-.dl-icon .ic { width: 18px; height: 18px; }
-.dl-name { font-size: 20px; font-weight: 500; line-height: 1.2; }
-.dl-need {
-  margin-top: 4px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-.dl-card .btn { margin-top: auto; width: 100%; }
-.dl-meta {
-  margin-top: -4px;
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  font-display: swap;
+  src: url(assets/onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-.reg { position: absolute; width: 12px; height: 12px; }
-.reg::before, .reg::after {
-  content: "";
-  position: absolute;
-  background: var(--text-muted);
-  opacity: 0.55;
-}
-.reg::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
-.reg::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
-.reg-tl { top: 5px; left: 5px; }
-.reg-tr { top: 5px; right: 5px; }
-.reg-bl { bottom: 5px; left: 5px; }
-.reg-br { bottom: 5px; right: 5px; }
+*{box-sizing:border-box;margin:0}html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+h1,h2,h3{text-wrap:balance;font-weight:600}p{text-wrap:pretty}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit}ul,ol{list-style:none;padding:0}svg,canvas,img{display:block}
+.mark{width:28px;height:25px;flex:none}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;min-height:44px}
+.skip{position:absolute;left:16px;top:-80px;background:#fff;color:#111;padding:12px 16px;z-index:99}.skip:focus{top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform 150ms cubic-bezier(.22,1,.36,1),background-color 150ms}.btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--focus,#111);outline-offset:3px}
+.pi{width:14px;height:14px;flex:none}[aria-pressed=true] .pi .a,[aria-pressed=false] .pi .b{display:none}
+nav.top{display:flex;gap:4px 24px;align-items:center;font-size:15px}nav.top a:not(.btn){text-decoration:none;min-height:44px;display:inline-flex;align-items:center}nav.top a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){nav.top a.opt{display:none}}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;scroll-behavior:auto!important}}
 
-/* ---- platform notes -------------------------------------------------- */
-.notes { padding: 96px 0; border-top: 1px solid var(--hairline); }
-.notes-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: var(--col-gap);
-  row-gap: 48px;
-  margin-top: 48px;
-}
-.note { border-top: 1px solid var(--hairline); padding-top: 16px; }
-.note h3 { font-size: 17px; font-weight: 500; }
-.note p {
-  margin-top: 8px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  max-width: 44ch;
-  text-wrap: pretty;
-}
-.note kbd {
-  display: inline-block;
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--text-primary);
-  background: var(--bg-raised);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  padding: 6px 10px;
-  overflow-wrap: anywhere;
-}
-.note kbd .dim { color: var(--text-muted); }
+:root{--ink:#17181e;--ink2:#50525e;--page:#e9eaee;--line:#d2d4dc;--focus:#17181e;--k:#ff7a7f;--o:#ffac66;--y:#f7d36b;--g:#5fdcab;--c:#45d3de;--b:#6ba4ff;--p:#a68cff;--r:#f08bcb}
+body{font:400 17px/1.55 Onest,sans-serif;color:var(--ink);background:var(--page)}h1,h2,h3{letter-spacing:-.03em}
+.bar{position:sticky;top:0;z-index:10;background:#17181e;color:#fff}.bar .in{display:flex;align-items:center;gap:24px;padding:0 clamp(16px,3vw,40px);height:72px}.bar .brand{color:#fff}.mini{position:relative;flex:1;height:48px}.mini svg{width:100%;height:100%}.ph{position:absolute;top:-2px;bottom:-2px;left:0;width:100%;pointer-events:none;transform-origin:left}.ph::before{content:"";position:absolute;left:-1px;width:2px;height:100%;background:#fff}.bar .btn{min-height:44px;background:#fff;color:#17181e}
+.btn{border-radius:8px}.d{background:var(--ink);color:#fff}.d:hover{background:#34363f}.s{background:#fff}.s:hover{background:#f6f6f8}
+.stage{position:relative;overflow:hidden;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:6.25vw 100%;padding:12px 0 0}
+h1{display:grid;gap:8px;font-weight:600;font-size:clamp(2.35rem,6.8vw,8rem);line-height:1;letter-spacing:-.05em}h1 button{display:block;position:relative;text-align:left;font-weight:600;letter-spacing:inherit;line-height:1;margin-left:var(--x);width:var(--w);background:var(--bg);border-radius:12px;padding:.14em .2em .2em;white-space:nowrap;overflow:hidden;transition:background-color 120ms}h1 button.hit{background:color-mix(in oklch,var(--bg) 60%,#fff)}h1 svg{position:absolute;right:0;top:0;height:100%;width:28%;opacity:.28}h1 span{position:relative}
+.sub{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:28px clamp(20px,6.25vw,120px) 36px}.sub p{font-size:20px;line-height:1.45;max-width:54ch}.act{display:flex;gap:12px;flex-wrap:wrap}
+.app{padding:clamp(56px,7vw,96px) clamp(16px,6.25vw,120px);background:#17181e;color:#fff}.app h2{max-width:none}.app p{color:#b9bbc6;margin:12px 0 40px;max-width:58ch}.app img{width:100%;height:auto;border-radius:12px;outline:1px solid rgb(255 255 255/.12)}
+h2{font-size:clamp(2.1rem,1.2rem + 3.4vw,4.5rem);line-height:1}
+.clip{margin:0 0 12px;background:var(--bg);display:grid;align-items:center;gap:32px 64px;padding:clamp(32px,4vw,56px)}.clip p{font-size:18px;max-width:38ch;margin-top:16px}.clip img{width:100%;height:auto;border-radius:10px;box-shadow:0 1px 2px rgb(20 20 30/.2),0 10px 28px rgb(20 20 30/.18)}
+.c1{grid-template-columns:1fr 1.7fr;margin-right:6.25vw;border-radius:0 16px 16px 0}.c2{grid-template-columns:1.7fr 1fr;margin-left:12.5vw;border-radius:16px 0 0 16px}.c3{grid-template-columns:1fr 1.7fr;margin-right:12.5vw;border-radius:0 16px 16px 0}.clips{padding:clamp(56px,7vw,96px) 0;overflow:hidden}
+.get{padding:0 0 clamp(64px,8vw,112px)}.get h2{padding:0 clamp(20px,6.25vw,120px);margin-bottom:32px}.tk{display:grid;grid-template-columns:clamp(160px,18.75vw,300px) 1fr auto;gap:24px;align-items:center;background:#fff;padding:20px clamp(20px,6.25vw,120px);margin-bottom:4px;border-left:12px solid var(--bg)}.tk h3{font-size:26px}.tk p{color:var(--ink2)}.tk .btn{background:var(--bg);color:var(--ink);min-width:190px}
+footer{background:#17181e;color:#b9bbc6;padding:32px clamp(20px,6.25vw,120px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:15px}
+@media(max-width:900px){.sub,.clip,.c2{grid-template-columns:1fr}.c2 img{order:2}.c1,.c3{margin-right:16px}.c2{margin-left:16px}.tk{grid-template-columns:1fr;gap:8px}.tk .btn{margin-top:8px}}
+@media(max-width:640px){.bar .in{gap:14px}.bar .brand span{display:none}h1{font-size:12.2vw}h1 button{--x:0px!important;width:auto!important;margin-right:var(--mr,0);border-radius:8px;padding:.24em .3em .32em}.act .btn{flex:1}h1 svg{display:none}.clip img{height:180px;object-fit:cover;object-position:left}}
+</style></head><body><a class="skip" href="#get">Skip to downloads</a>
+<div class="bar"><div class="in"><a class="brand" href="#" aria-label="SONARA home"><svg class="mark" viewBox="0 0 40 36" aria-hidden="true"><g stroke="currentColor" stroke-width="4.2" stroke-linecap="round" transform="skewX(-12) translate(5 0)"><path d="M2 13.5v9M7.4 8.5v19M12.8 2.5v25M18.2 8v20M23.6 7.5v27M29 8.5v19M34.4 13.5v9"/></g></svg><span>SONARA</span></a><div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 320 48" preserveAspectRatio="none"></svg><div class="ph" id="ph"></div></div><a class="btn" href="#get">Download</a></div></div>
+<main><div class="stage"><h1 id="h">
+<button data-t="0" style="--bg:var(--k);--x:0;--w:75vw;--mr:3vw"><span>Start with a kick</span></button>
+<button data-t="1" style="--bg:var(--o);--x:12.5vw;--w:62.5vw;--mr:32vw"><span>Add a clap</span></button>
+<button data-t="4" style="--bg:var(--c);--x:25vw;--w:75vw"><span>Bring in the bass</span></button>
+<button data-t="5" style="--bg:var(--b);--x:6.25vw;--w:68.75vw;--mr:12vw"><span>Find the chords</span></button>
+<button data-t="6" style="--bg:var(--y);--x:31.25vw;--w:68.75vw;--mr:6vw"><span>That’s a song</span></button></h1>
+<div class="sub"><p>SONARA is a complete music studio that runs on your own computer or phone. Press any clip above to hear it.</p><div class="act"><a class="btn d" href="#get">Download free</a><button class="btn s" data-play="Play them together"></button></div></div></div>
+<section class="app"><h2>Here is the whole studio</h2><p>Midnight Motion, the project that opens with the app. 32 bars, 12 tracks, ready to pull apart.</p><img src="assets/app.jpg" width="2160" height="1350" alt="SONARA Studio showing a sound browser, a colour-coded arrangement and a twelve-channel mixer"></section>
+<div class="clips"><section class="clip c1" style="--bg:var(--g)"><div><h2>Tap in a beat</h2><p>Every drum has 16 steps. Choose from 82 built-in sounds or import your own.</p></div><img src="assets/rack.jpg" width="1806" height="402" loading="lazy" alt="Channel Rack with step buttons for each drum"></section>
+<section class="clip c2" style="--bg:var(--r)"><img src="assets/roll.jpg" width="1806" height="402" loading="lazy" alt="Piano Roll showing the Lead Synth melody on a grid"><div><h2>Draw a tune</h2><p>Click to add a note, drag to stretch it, right-click to remove it.</p></div></section>
+<section class="clip c3" style="--bg:var(--o)"><div><h2>Balance it</h2><p>Give each track a level, a place left to right, and as much reverb as it needs. Then export a WAV.</p></div><img src="assets/mixer.jpg" width="1806" height="402" loading="lazy" alt="Mixer with a fader and pan knob for each track"></section></div>
+<section class="get" id="get"><h2>Add it to your machine</h2>
+<div class="tk" style="--bg:var(--k)"><h3>macOS</h3><p>Apple silicon, 132 MB. If macOS warns you, right-click the app and choose Open, or run <code>xattr -cr /Applications/SONARA.app</code> in Terminal.</p><a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-macOS-arm64.dmg">Download for Mac</a></div>
+<div class="tk" style="--bg:var(--y)"><h3>Windows</h3><p>64-bit, 134 MB. If SmartScreen appears, choose More info, then Run anyway.</p><a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Windows-x64.exe">Download for PC</a></div>
+<div class="tk" style="--bg:var(--g)"><h3>Android</h3><p>Android 8 or later, 4 MB. Allow installs from unknown apps first.</p><a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Android.apk">Download APK</a></div>
+<div class="tk" style="--bg:var(--b)"><h3>iPhone, iPad</h3><p>Unsigned, 1.2 MB. Install with AltStore or Sideloadly and a free Apple ID.</p><a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-iOS-unsigned.ipa">Download IPA</a></div></section></main>
+<footer><span>SONARA Studio 1.1.0, free and open source</span><a href="https://github.com/EdwardJarman/CMUSIC/releases">All releases</a><a href="https://github.com/EdwardJarman/CMUSIC">Source on GitHub</a></footer>
+<script>const S=(()=>{
+const names=['Kick','Clap','Hi-Hats','Percussion','Sub Bass','Chords','Lead Synth','Ambient Pad'];
+const r={0:[0,4,8,12],1:[4,12],2:[0,2,3,5,6,8,10,11,13,14],3:[3,6,9,11,14]};
+const ch=[[57,60,64,67,71],[53,57,60,64],[48,55,59,64],[55,59,62,64]];
+const notes=names.map(()=>Array.from({length:64},()=>[]));
+for(let b=0;b<4;b++){for(const i in r)r[i].forEach(x=>notes[i][b*16+x].push([60,1]));const c=ch[b],a=b*16;
+[0,3,6,8,11,14].forEach((x,k)=>notes[4][a+x].push([c[0]-24+(k===3?12:0),[2,2,1,2,2,1][k]]));
+[0,6,10].forEach((x,k)=>c.forEach(y=>notes[5][a+x].push([y,[5,3,5][k]])));
+[0,2,5,7,10,14].forEach((x,k)=>notes[6][a+x].push([c[[2,3,2,1,3,0][k]]+12,[2,2,1,2,3,1][k]]));
+c.slice(0,3).forEach(y=>notes[7][a].push([y,15]))}
+const clips=[[[1,8],[9,16],[21,24],[25,32]],[[5,8],[9,16],[21,24],[25,32]],[[1,4],[5,8],[9,16],[17,20],[21,24],[25,32]],[[5,8],[9,12],[13,16],[23,24],[25,28],[29,32]],[[1,8],[9,16],[21,24],[25,32]],[[1,4],[5,8],[9,16],[17,20],[21,24],[25,32]],[[9,12],[13,16],[17,20],[25,28],[29,32]],[[1,8],[9,16],[17,24],[25,32]]];
+const sections=[['Intro',1],['Drums',5],['Groove',9],['Break',17],['Build',21],['Drop',25]];
+let ac,out,noise,timer,next=0,step=0;const st={playing:false,muted:new Set(),cbs:[],gate:(t,s)=>notes[t][s%64],length:64};
+const f=m=>440*2**((m-69)/12),sd=60/124/4;
+function init(){ac=new AudioContext;const c=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=.5;out.connect(c).connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function env(t,v,d,a=.003){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d);g.connect(out);return g}
+function nz(t,v,d,type,fr){const n=ac.createBufferSource(),q=ac.createBiquadFilter();n.buffer=noise;q.type=type;q.frequency.value=fr;n.connect(q).connect(env(t,v,d));n.start(t,Math.random()*.4);n.stop(t+d)}
+function osc(t,type,fr,v,d,cut=4000,a){const o=ac.createOscillator(),q=ac.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(fr,t);q.frequency.value=cut;o.connect(q).connect(env(t,v,d,a));o.start(t);o.stop(t+d);return o}
+function hit(i,ns,t){if(i===0){const o=osc(t,'sine',150,.95,.38);o.frequency.exponentialRampToValueAtTime(46,t+.09)}else if(i===1)nz(t,.5,.2,'bandpass',1500);else if(i===2)nz(t,.2,.05,'highpass',8000);else if(i===3)osc(t,'triangle',330,.25,.12);
+else for(const[m,l]of ns){const d=l*sd;if(i===4)osc(t,'triangle',f(m),.5,d+.1,500);if(i===5)osc(t,'sawtooth',f(m),.05,d+.15,1300);if(i===6)osc(t,'square',f(m),.07,d+.12,2200);if(i===7)osc(t,'triangle',f(m),.06,d+.4,900,.4)}}
+function tick(){while(next<ac.currentTime+.12){const s=step,t=next;for(let i=0;i<8;i++){const n=st.gate(i,s);if(n&&n.length&&!st.muted.has(i))hit(i,n,t)}setTimeout(()=>st.playing&&st.cbs.forEach(c=>c(s)),Math.max(0,(t-ac.currentTime)*1000));step=(step+1)%st.length;next+=sd}}
+st.toggle=()=>{st.playing=!st.playing;if(st.playing){if(!ac)init();ac.resume();step=0;next=ac.currentTime+.06;timer=setInterval(tick,25)}else{clearInterval(timer);st.cbs.forEach(c=>c(-1))}document.querySelectorAll('[data-play]').forEach(b=>{b.setAttribute('aria-pressed',st.playing);b.querySelector('span').textContent=st.playing?'Stop':b.dataset.play})};
+st.audition=i=>{if(!ac)init();ac.resume();hit(i,notes[i].find(n=>n.length),ac.currentTime+.01)};
+st.ready=()=>{document.querySelectorAll('[data-play]').forEach(b=>{b.setAttribute('aria-pressed','false');b.innerHTML='<svg class="pi" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="a" d="M2.5 1v12L13 7z"/><path class="b" d="M2 2h10v10H2z"/></svg><span>'+b.dataset.play+'</span>';b.onclick=st.toggle});document.addEventListener('visibilitychange',()=>{if(document.hidden&&st.playing)st.toggle()})};
+return Object.assign(st,{names,notes,clips,sections,on:c=>st.cbs.push(c),still:matchMedia('(prefers-reduced-motion:reduce)').matches})})();
 
-/* ---- features --------------------------------------------------------- */
-.features { padding: 96px 0; border-top: 1px solid var(--hairline); }
-.feat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: var(--col-gap);
-  margin-top: 48px;
-}
-.feat h3 {
-  font-size: 17px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--hairline);
-}
-.feat h3 .ic { color: var(--text-muted); }
-.feat ul { list-style: none; margin-top: 16px; display: grid; gap: 12px; }
-.feat li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-.feat li .ic { margin-top: 2px; color: var(--text-muted); }
-.feat li strong { font-weight: 500; color: var(--text-primary); }
-
-/* ---- footer ---------------------------------------------------------- */
-.site-foot { border-top: 1px solid var(--hairline); padding: 32px 0 40px; }
-.foot-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  font-size: 12.5px;
-  color: var(--text-muted);
-}
-.foot-row a { color: var(--text-secondary); text-decoration: none; transition: color var(--dur) var(--ease); }
-.foot-row a:hover { color: var(--text-primary); }
-.foot-notice { margin-top: 12px; font-size: 12.5px; color: var(--text-muted); }
-.foot-credit { margin-top: 24px; font-size: 11.5px; color: var(--text-muted); opacity: 0.75; }
-
-/* ---- entrance (one theatrical moment: headline words stagger) -------- */
-@media (prefers-reduced-motion: no-preference) {
-  .enter {
-    animation: rise 0.8s var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 80ms);
-  }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(12px); filter: blur(8px); }
-    to   { opacity: 1; transform: translateY(0); filter: blur(0); }
-  }
-}
-
-/* ---- responsive ------------------------------------------------------ */
-@media (max-width: 1080px) {
-  .hero-colophon { display: none; }
-  .hero-main { grid-column: 1 / -1; }
-}
-
-@media (max-width: 960px) {
-  .dl-grid { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
-  .feat-grid { grid-template-columns: 1fr; row-gap: 48px; }
-}
-
-@media (max-width: 720px) {
-  :root { --gutter: 24px; --col-gap: 24px; }
-
-  .nav-desktop { display: none; }
-  .nav-menu > summary { display: inline-flex; }
-  .nav-menu[open] .nav-mobile {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    margin: 8px 0 0;
-    position: absolute;
-    right: 0;
-    top: 52px;
-    background: var(--bg-raised);
-    border: 1px solid var(--hairline);
-    border-radius: 4px;
-    padding: 12px;
-    min-width: 200px;
-    z-index: 50;
-  }
-  .nav-menu[open] .nav-mobile a { padding: 10px 8px; width: 100%; }
-
-  .rulelines { display: none; }
-
-  .hero { padding-top: 32px; padding-bottom: 64px; }
-  .hero-grid { padding-top: 24px; }
-  .hero-actions { gap: 20px; }
-  .btn-accent { width: 100%; }
-
-  .downloads, .notes, .features { padding: 64px 0; }
-
-  .notes-grid { grid-template-columns: 1fr; row-gap: 36px; }
-}
-
-@media (max-width: 560px) {
-  .dl-grid { grid-template-columns: 1fr; }
-  .header-right .version { display: none; }
-  .sec-head .idx { font-size: 24px; }
-  .sec-head { gap: 14px; }
-  .site-head .wrap { gap: 12px; }
-  .brand-name { font-size: 16px; }
-  .header-right .btn { padding: 0 14px; }
-  .header-right .btn .ic { display: none; }
-  .nav-menu > summary { padding: 0 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-</style>
-</head>
-<body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<!-- icons -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
-    <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9"/><path d="M4 16a2 2 0 0 0-2 2 2 2 0 0 0 2 2h16a2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></symbol>
-    <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
-    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
-    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M10 14h4"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></symbol>
-    <symbol id="i-fileaudio" viewBox="0 0 24 24"><path d="M17.5 22h.5a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M2 19a2 2 0 1 1 4 0v1a2 2 0 1 1-4 0v-4a6 6 0 0 1 12 0v4a2 2 0 1 1-4 0v-1a2 2 0 1 1 4 0"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
-    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1"/><path d="m5.1 8-2.9-.8"/><path d="M14 4.1 12 6"/><path d="m6 12-1.9 2"/></symbol>
-    <symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
-    <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
-  </defs>
-</svg>
-
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Sonara Studio — home">
-      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" transform="skewX(-14)"><rect x="3" y="5" width="1.8" height="14"/><rect x="6" y="4" width="1.8" height="16"/><rect x="9" y="6" width="1.8" height="12"/><rect x="12" y="3" width="1.8" height="18"/><rect x="15" y="5" width="1.8" height="14"/><rect x="18" y="4" width="1.8" height="16"/><rect x="21" y="6" width="1.8" height="12"/></g></svg>
-      <span class="brand-name">Sonara Studio</span>
-    </a>
-
-    <nav class="nav-links nav-desktop" aria-label="Sections">
-      <a href="#features">Features</a>
-      <a href="#downloads">Downloads</a>
-      <a href="#platform-notes">Platform notes</a>
-      <a class="ext" href="https://github.com/EdwardJarman/CMUSIC" target="_blank" rel="noopener">Source<svg class="ic ic-sm"><use href="#i-external"/></svg></a>
-    </nav>
-
-    <details class="nav-menu">
-      <summary><svg class="ic"><use href="#i-menu"/></svg>Menu</summary>
-      <nav class="nav-links nav-mobile" aria-label="Sections">
-        <a href="#features">Features</a>
-        <a href="#downloads">Downloads</a>
-        <a href="#platform-notes">Platform notes</a>
-        <a class="ext" href="https://github.com/EdwardJarman/CMUSIC" target="_blank" rel="noopener">Source<svg class="ic ic-sm"><use href="#i-external"/></svg></a>
-      </nav>
-    </details>
-
-    <div class="header-right">
-      <span class="version mono">v1.1.0</span>
-      <a class="btn" href="#downloads"><svg class="ic"><use href="#i-download"/></svg>Download</a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-  <!-- visible hairline grid -->
-  <div class="rulelines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-  <!-- 01 · hero -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-inner">
-      <div class="sec-head">
-        <span class="idx" aria-hidden="true">01</span>
-        <span class="rule"></span>
-      </div>
-
-      <div class="hero-grid">
-        <div class="hero-main">
-          <h1 class="wordmark" id="hero-title">
-            <span class="w enter" style="--i:0">Sonara</span>
-            <span class="w enter" style="--i:1">Studio</span>
-          </h1>
-
-          <p class="hero-sub enter" style="--i:2"><strong>Music production for your own machine.</strong><br>
-          A full studio — drum kits and synth patterns, piano roll, mixer, microphone recording and WAV export. Everything runs on-device.</p>
-
-          <div class="hero-actions">
-            <a class="btn btn-accent enter" style="--i:3" href="#downloads">
-              <svg class="ic"><use href="#i-download"/></svg>
-              <span class="btn-main">Download Sonara<span class="btn-sub">free · open source · v1.1.0</span></span>
-            </a>
-            <a class="link-secondary enter" style="--i:4" href="#platform-notes">See platform notes</a>
-          </div>
-
-          <p class="hero-meta mono enter" style="--i:5">
-            <span>v1.1.0</span><span class="dot">·</span>
-            <span>Released 2026-12-23</span><span class="dot">·</span>
-            <span>Not playable in a browser</span>
-          </p>
-        </div>
-
-        <aside class="hero-colophon enter" style="--i:6" aria-label="Release facts">
-          <div class="colophon mono">
-            <div><span class="k">Edition</span><span class="v">1.1.0</span></div>
-            <div><span class="k">Status</span><span class="v">Free · open source</span></div>
-            <div><span class="k">Storage</span><span class="v">Local-only</span></div>
-            <div><span class="k">Account</span><span class="v">None</span></div>
-            <div><span class="k">Cloud</span><span class="v">None</span></div>
-            <div><span class="k">Platforms</span><span class="v">macOS · Windows</span></div>
-            <div><span class="k">Mobile</span><span class="v">Android · iOS</span></div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02 · downloads -->
-  <section class="downloads" id="downloads" aria-labelledby="downloads-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx" aria-hidden="true">02</span>
-        <h2 id="downloads-title">Downloads</h2>
-        <span class="rule"></span>
-      </div>
-
-      <div class="dl-grid">
-
-        <article class="dl-card">
-          <span class="reg reg-tl" aria-hidden="true"></span>
-          <span class="reg reg-tr" aria-hidden="true"></span>
-          <span class="reg reg-bl" aria-hidden="true"></span>
-          <span class="reg reg-br" aria-hidden="true"></span>
-          <div class="dl-head">
-            <span class="dl-icon"><svg class="ic"><use href="#i-monitor"/></svg></span>
-            <div>
-              <h3 class="dl-name">macOS</h3>
-              <p class="dl-need mono">Apple Silicon · M1+</p>
-            </div>
-          </div>
-          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-macOS-arm64.dmg">
-            <svg class="ic"><use href="#i-download"/></svg>Download .dmg
-          </a>
-          <p class="dl-meta mono">SONARA-macOS-arm64.dmg · 132 MB · sha256 5fbde8b3…</p>
-        </article>
-
-        <article class="dl-card">
-          <span class="reg reg-tl" aria-hidden="true"></span>
-          <span class="reg reg-tr" aria-hidden="true"></span>
-          <span class="reg reg-bl" aria-hidden="true"></span>
-          <span class="reg reg-br" aria-hidden="true"></span>
-          <div class="dl-head">
-            <span class="dl-icon"><svg class="ic"><use href="#i-laptop"/></svg></span>
-            <div>
-              <h3 class="dl-name">Windows</h3>
-              <p class="dl-need mono">64-bit Windows 10/11</p>
-            </div>
-          </div>
-          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Windows-x64.exe">
-            <svg class="ic"><use href="#i-download"/></svg>Download .exe
-          </a>
-          <p class="dl-meta mono">SONARA-Windows-x64.exe · 134 MB · sha256 d82612f8…</p>
-        </article>
-
-        <article class="dl-card">
-          <span class="reg reg-tl" aria-hidden="true"></span>
-          <span class="reg reg-tr" aria-hidden="true"></span>
-          <span class="reg reg-bl" aria-hidden="true"></span>
-          <span class="reg reg-br" aria-hidden="true"></span>
-          <div class="dl-head">
-            <span class="dl-icon"><svg class="ic"><use href="#i-smartphone"/></svg></span>
-            <div>
-              <h3 class="dl-name">Android</h3>
-              <p class="dl-need mono">Android 8.0+ · sideload APK</p>
-            </div>
-          </div>
-          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-Android.apk">
-            <svg class="ic"><use href="#i-download"/></svg>Download .apk
-          </a>
-          <p class="dl-meta mono">SONARA-Android.apk · 4 MB · sha256 f1935d02…</p>
-        </article>
-
-        <article class="dl-card">
-          <span class="reg reg-tl" aria-hidden="true"></span>
-          <span class="reg reg-tr" aria-hidden="true"></span>
-          <span class="reg reg-bl" aria-hidden="true"></span>
-          <span class="reg reg-br" aria-hidden="true"></span>
-          <div class="dl-head">
-            <span class="dl-icon"><svg class="ic"><use href="#i-tablet"/></svg></span>
-            <div>
-              <h3 class="dl-name">iOS</h3>
-              <p class="dl-need mono">iOS · unsigned IPA</p>
-            </div>
-          </div>
-          <a class="btn" href="https://github.com/EdwardJarman/CMUSIC/releases/download/v1.1.0/SONARA-iOS-unsigned.ipa">
-            <svg class="ic"><use href="#i-download"/></svg>Download .ipa
-          </a>
-          <p class="dl-meta mono">SONARA-iOS-unsigned.ipa · 1.2 MB · sha256 155bb232…</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 · platform notes -->
-  <section class="notes" id="platform-notes" aria-labelledby="notes-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx" aria-hidden="true">03</span>
-        <h2 id="notes-title">Platform notes</h2>
-        <span class="rule"></span>
-      </div>
-
-      <div class="notes-grid">
-        <div class="note">
-          <h3>macOS</h3>
-          <p>Apple Silicon only — M1 and later. The app is ad-hoc signed, so if Gatekeeper warns, right-click and choose Open, or clear the quarantine flag:</p>
-          <kbd>xattr -cr /Applications/SONARA.app</kbd>
-        </div>
-
-        <div class="note">
-          <h3>Windows</h3>
-          <p>64-bit Windows 10/11. If SmartScreen prompts, select More info, then Run anyway.</p>
-        </div>
-
-        <div class="note">
-          <h3>Android</h3>
-          <p>Sideload: allow “Install unknown apps” for your file manager, then install the APK. The build is debug-signed — not a Play Store release.</p>
-        </div>
-
-        <div class="note">
-          <h3>iOS</h3>
-          <p>Unsigned — install with AltStore or Sideloadly using a free Apple ID. Direct install requires an Apple Developer account (US$99/yr).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · features -->
-  <section class="features" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx" aria-hidden="true">04</span>
-        <h2 id="features-title">What's inside v1.1.0</h2>
-        <span class="rule"></span>
-      </div>
-
-      <div class="feat-grid">
-        <div class="feat">
-          <h3><svg class="ic"><use href="#i-music"/></svg>Studio</h3>
-          <ul>
-            <li><svg class="ic"><use href="#i-music"/></svg><span>Drum kits and <strong>synth instruments</strong> with linked patterns</span></li>
-            <li><svg class="ic"><use href="#i-keyboard"/></svg><span><strong>Piano roll</strong> editor with velocity control</span></li>
-            <li><svg class="ic"><use href="#i-sliders"/></svg><span><strong>Mixer</strong> with pan, volume, delay and reverb sends</span></li>
-            <li><svg class="ic"><use href="#i-mic"/></svg><span><strong>Microphone recording</strong></span></li>
-            <li><svg class="ic"><use href="#i-fileaudio"/></svg><span><strong>WAV export</strong></span></li>
-          </ul>
-        </div>
-
-        <div class="feat">
-          <h3><svg class="ic"><use href="#i-grid"/></svg>New in v1.1.0</h3>
-          <ul>
-            <li><svg class="ic"><use href="#i-grid"/></svg><span><strong>Landscape-optimized</strong> mobile layouts</span></li>
-            <li><svg class="ic"><use href="#i-pointer"/></svg><span><strong>Touch-target sizing</strong> for mixer, keyboard and piano roll</span></li>
-            <li><svg class="ic"><use href="#i-tablet"/></svg><span>Better <strong>tablet and phone</strong> screen use</span></li>
-          </ul>
-        </div>
-
-        <div class="feat">
-          <h3><svg class="ic"><use href="#i-drive"/></svg>Local & portable</h3>
-          <ul>
-            <li><svg class="ic"><use href="#i-drive"/></svg><span>Runs entirely <strong>on-device</strong> — no account, no cloud, no server</span></li>
-            <li><svg class="ic"><use href="#i-save"/></svg><span><strong>Autosave</strong></span></li>
-            <li><svg class="ic"><use href="#i-package"/></svg><span>Portable project files (<strong>.sonara</strong>)</span></li>
-            <li><svg class="ic"><use href="#i-laptop"/></svg><span>Native packaging — <strong>Electron</strong> for macOS/Windows, <strong>Capacitor</strong> for Android/iOS</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-row mono">
-      <span>© 2026 Sonara</span>
-      <a href="https://github.com/EdwardJarman/CMUSIC" target="_blank" rel="noopener">Source on GitHub</a>
-      <a href="https://github.com/EdwardJarman/CMUSIC/releases" target="_blank" rel="noopener">All releases</a>
-      <span>Sonara Studio is a downloadable application. It is not playable in the browser.</span>
-    </div>
-    <p class="foot-credit mono">Design practice per unslop by Damir Sokolovsky (CC BY 4.0)</p>
-  </div>
-</footer>
-
-</body>
-</html>
+const C=['#ff7a7f','#ffac66','#f7d36b','#5fdcab','#45d3de','#6ba4ff','#a68cff','#f08bcb'];
+document.getElementById('mini').innerHTML=S.clips.map((c,t)=>c.map(([a,z])=>`<rect x="${(a-1)*10+.5}" y="${t*6+.5}" width="${(z-a+1)*10-1}" height="5" fill="${C[t]}"/>`).join('')).join('');
+const H=[...document.querySelectorAll('#h button')],used=H.map(b=>+b.dataset.t);
+H.forEach(b=>{const t=+b.dataset.t;let d='';for(let s=0;s<32;s++)for(const[m,l]of S.notes[t][s]){if(t<2){for(let k=0;k<6;k++){const h=(t?26:40)*Math.exp(-k*.5);d+=`<rect x="${s*10+k*1.6}" y="${50-h}" width="1" height="${2*h}"/>`}}else d+=`<rect x="${s*10}" y="${t===4?85-(m-24)*2.6:t===5?92-(m-48)*3.4:88-(m-60)*3}" width="${l*10-2}" height="6"/>`}b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 320 100" preserveAspectRatio="none" fill="#17181e" aria-hidden="true">${d}</svg>`);b.onclick=()=>{if(!S.playing)S.audition(t);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140)}});
+S.gate=(t,s)=>used.includes(t)?S.notes[t][s]:null;
+S.on(s=>H.forEach(b=>{const h=s>=0&&S.notes[+b.dataset.t][s].length;b.classList.toggle('hit',!!h)}));
+const ph=document.getElementById('ph');const sc=()=>{const m=document.documentElement;ph.style.transform=`translateX(${100*Math.min(1,m.scrollTop/Math.max(1,m.scrollHeight-m.clientHeight))}%)`};addEventListener('scroll',sc,{passive:true});sc();S.ready();
+</script></body></html>
