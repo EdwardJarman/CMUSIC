@@ -1699,9 +1699,8 @@ footer .divider {
     display: none;
   }
 }
-
-
-/* ── Mobile Landscape (iOS & Android phones) ──────────────────────────── */
+e
+ ── Mobile Landscape (iOS & Android phones) ──────────────────────────── */
 html,
 body {
   overscroll-behavior: none;
@@ -1724,19 +1723,23 @@ label {
 
 @media (orientation: landscape) and (max-height: 540px) {
   :root {
-    --mix: clamp(104px, 34dvh, 152px);
+    --mix: clamp(128px, 36dvh, 162px);
     --side: 0px;
-    --head: 100px;
+    --head: 124px;
+  }
+  main {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: #121318;
   }
   .top {
     height: 36px;
-    padding-inline: max(10px, env(safe-area-inset-left))
-      max(10px, env(safe-area-inset-right));
+    padding-inline: 10px;
   }
   .top .logo {
     font-size: 13px;
     letter-spacing: 1.2px;
-    margin-right: 8px;
+    margin-right: 6px;
   }
   .logo svg {
     width: 22px;
@@ -1759,10 +1762,9 @@ label {
   .transport {
     height: 40px;
     min-height: 40px;
-    padding-inline: max(8px, env(safe-area-inset-left))
-      max(8px, env(safe-area-inset-right));
+    padding-inline: 8px;
     flex-wrap: nowrap;
-    gap: 8px;
+    gap: 5px;
   }
   .transport .undo {
     gap: 2px;
@@ -1778,18 +1780,27 @@ label {
     width: 46px;
   }
   footer {
-    height: 22px;
-    min-height: 22px;
-    padding-inline: max(8px, env(safe-area-inset-left))
-      max(8px, env(safe-area-inset-right));
-    padding-bottom: env(safe-area-inset-bottom);
+    height: 18px;
+    min-height: 18px;
+    padding: 0 10px;
+    gap: 10px;
+    font-size: 9.5px;
     justify-content: center;
+    background: #14161c;
   }
   footer span,
   footer em,
-  footer i,
   footer .divider {
     display: none;
+  }
+  footer i {
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  footer svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
   }
   .workspace:has(aside) .work {
     margin-left: 0;
@@ -1809,8 +1820,14 @@ label {
   }
   .arrangebar,
   .bar:not(.tabs) {
-    min-height: 30px;
-    height: 30px;
+    min-height: 28px;
+    height: 28px;
+  }
+  .arrangebar {
+    padding-inline: 8px;
+  }
+  .arrangebar input {
+    width: 84px;
   }
   .arrangebar b {
     font-size: 10px;
@@ -1819,33 +1836,136 @@ label {
     font-size: 10px;
     padding: 0 5px;
   }
+  .ruler {
+    height: 24px;
+  }
   .header {
-    min-height: 28px;
+    min-height: 24px;
   }
   .header strong {
     font-size: 10px;
   }
   .lane:not(.ruler) {
-    height: clamp(22px, calc((100dvh - 164px - var(--mix)) / 8), 48px);
-  }
-  .strip {
-    min-width: 50px;
-    gap: 4px;
+    height: clamp(38px, calc((100dvh - 140px - var(--mix)) / 8), 64px);
   }
   .tabs {
-    min-height: 30px;
-    height: 30px;
+    min-height: 28px;
+    height: 28px;
+    padding-inline: 6px;
   }
   .tabs button {
     font-size: 10px;
-    padding: 0 7px;
+    padding: 0 9px;
   }
   .resizer {
     display: none;
   }
   .console {
-    gap: 5px;
-    padding: 6px;
+    gap: 6px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .strip:not(.master) {
+    display: grid;
+    grid-template-columns: 1fr 40px;
+    grid-template-rows: auto auto 1fr;
+    align-items: center;
+    justify-items: center;
+    flex: 0 0 104px;
+    min-width: 104px;
+    max-width: 120px;
+    gap: 3px 2px;
+    padding: 0 4px 4px;
+    border-radius: 6px;
+    border: 1px solid #2b2e38;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+  .strip:not(.master) strong {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 2px 4px;
+    font-size: 10px;
+    line-height: 13px;
+    border-top-width: 2px;
+  }
+  .strip:not(.master) .level {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    align-self: stretch;
+    justify-self: stretch;
+    justify-content: center;
+    gap: 6px;
+    padding-left: 2px;
+  }
+  .strip:not(.master) .knob {
+    grid-column: 2;
+    grid-row: 2;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+  .strip:not(.master) .ms {
+    grid-column: 2;
+    grid-row: 3;
+    flex-direction: column;
+    align-self: center;
+    gap: 4px;
+  }
+  .strip:not(.master) .ms button {
+    width: 30px;
+    height: 24px;
+    min-height: 24px;
+    font-size: 10px;
+  }
+  .strip .fader {
+    gap: 2px;
+  }
+  .strip .rail {
+    width: 34px;
+    margin: 5px 0 6px;
+  }
+  .strip .rail:before {
+    left: 11px;
+  }
+  .strip .rail i {
+    left: 5px;
+    width: 24px;
+    height: 20px;
+  }
+  .strip .fader span {
+    font-size: 9px;
+    line-height: 11px;
+  }
+  .strip .level .meter {
+    margin: 4px 0 14px;
+  }
+  .strip.master {
+    flex: 0 0 92px;
+    min-width: 92px;
+    gap: 3px;
+    padding: 0 4px 4px;
+    border-radius: 6px;
+    border: 1px solid #353846;
+    background: #22242e;
+    z-index: 2;
+    box-shadow: -8px 0 14px rgba(0, 0, 0, 0.55);
+  }
+  .strip.master strong {
+    padding: 2px 4px;
+    font-size: 10px;
+    line-height: 13px;
+    border-top-width: 2px;
+  }
+  .strip.master .level {
+    margin-top: 0;
+    gap: 6px;
+  }
+  .strip.master > svg {
+    display: none;
   }
   .scale {
     display: none;
@@ -2134,26 +2254,27 @@ label {
   }
 
   .landscape-touch-browser {
-    inset: 38px auto 22px 0;
+    inset: calc(38px + env(safe-area-inset-top)) auto
+      calc(18px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
   }
   .landscape-touch-top ~ .workspace .mobile-browser-backdrop {
-    top: 38px;
+    top: calc(38px + env(safe-area-inset-top));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    left: env(safe-area-inset-left);
+    right: env(safe-area-inset-right);
   }
-  /* Arrangement lanes: keep dense 22px rows, expand clip hit/drag area to
-     ~47px; the visible "face" pill stays at its original size. */
-  .landscape-touch-arrange .gridArea {
-    overflow: visible;
-  }
+  /* Arrangement lanes: clips fit cleanly inside the lane height without
+     overlapping the row below. */
   .landscape-touch-arrange .clip {
-    top: -3px;
-    bottom: -27px;
+    top: 2px;
+    bottom: 2px;
     background: transparent;
     box-shadow: none;
     z-index: 1;
   }
   .landscape-touch-arrange .clip .face {
     position: absolute;
-    inset: 5px 0 22px;
+    inset: 0;
     border-radius: 4px;
     background: linear-gradient(#ffffff0d, #10122216), var(--color);
     box-shadow:
@@ -2161,15 +2282,15 @@ label {
       inset 0 -1px #0002;
   }
   .landscape-touch-arrange .clip strong {
-    top: 6px;
+    top: 2px;
   }
   .landscape-touch-arrange .clip > div {
-    inset: 6px 4px 27px;
+    inset: 2px 3px 2px;
   }
   .landscape-touch-arrange .clip:before,
   .landscape-touch-arrange .clip:after {
-    top: 5px;
-    bottom: 22px;
+    top: 0;
+    bottom: 0;
   }
   .landscape-touch-arrange .clip.chosen {
     outline: none;

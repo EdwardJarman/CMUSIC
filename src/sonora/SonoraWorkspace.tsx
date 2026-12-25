@@ -523,6 +523,7 @@ export const SonoraWorkspace: React.FC<SonoraWorkspaceProps> = ({
 
       {/* Bottom Synth & Master Mixer Strip */}
       <BottomMixer
+        compact={isLandscapePhone}
         synthVol={synthVol}
         synthPan={synthPan}
         masterVol={masterVol}
@@ -536,7 +537,8 @@ export const SonoraWorkspace: React.FC<SonoraWorkspaceProps> = ({
           running: meters.running,
         }}
         defaultCollapsed={isLandscapePhone}
-      />
+
+    />
 
       {/* Interactive Onboarding Tour */}
       <OnboardingTour

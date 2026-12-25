@@ -505,7 +505,7 @@ export default function App() {
       choose("");
     } else toast("Select a clip first");
   }
-  const magnify = (v: number) => setZoom(clamp(v, 1, 6)),
+  const magnify = (v: number) => setZoom(clamp(v, 0.2, 8)),
     upload = () => input.current?.click(),
     toggleBrowser = () => show(!browser),
     changeMode = () => {

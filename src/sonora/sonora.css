@@ -420,14 +420,16 @@
 
 @media (orientation: landscape) and (max-height: 540px) {
   .sonora-root {
+
     height: calc(100dvh - 36px);
-  }
+}
   .sonora-root .sonora-subbar {
     height: 34px;
     min-height: 34px;
+
     padding-inline: max(8px, env(safe-area-inset-left))
       max(8px, env(safe-area-inset-right));
-  }
+}
   .sonora-root .sonora-subbar-tabs {
     border-radius: 6px;
   }
@@ -479,5 +481,35 @@
   }
   .sonora-root .sonora-btn-icon {
     min-height: 20px;
+  }
+  .sonora-root .sonora-mixer.mixer-compact .mx-strips {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px 12px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .sonora-root .sonora-mixer.mixer-compact .mx-strips::-webkit-scrollbar {
+    display: none;
+  }
+  .sonora-root .sonora-mixer.mixer-compact .mx-strips-inner {
+    flex-wrap: nowrap;
+  }
+  .sonora-root .sonora-mixer.mixer-compact .mx-strip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .sonora-root .sonora-mixer.mixer-compact .mx-readout {
+    display: none;
+  }
+  .sonora-root .sonora-mixer.mixer-compact .mx-headbtn {
+    min-height: 36px;
   }
 }
